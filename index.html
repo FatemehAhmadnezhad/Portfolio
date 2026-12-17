@@ -1,1415 +1,1277 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl" class="scroll-smooth">
+<html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f2f2ef">
-<title>پرتفولیو و رزومه کامل | فاطمه احمدنژاد - طراح و گرافیست</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<meta name="theme-color" content="#f6f6f3">
+<title>فاطمه احمدنژاد | طراح گرافیک و هویت بصری</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
 <script>
-tailwind.config = { theme: { extend: {
-  fontFamily: { sans: ['Vazirmatn', 'sans-serif'] },
-  colors: {
-    brand: { 50:'#fafafa',100:'#f4f4f5',300:'#d4d4d8',400:'#d4d4d8',500:'#a1a1aa',600:'#3f3f46',700:'#2e2e33',900:'#111113' },
-    dark:  { 900:'#050505',800:'#0c0c0e',700:'#151518',600:'#222226' },
-    slate: { 50:'#fafafa',100:'#f4f4f5',200:'#e4e4e7',300:'#d4d4d8',400:'#a1a1aa',500:'#71717a',600:'#52525b',700:'#2c2c30',800:'#1a1a1d',900:'#0c0c0e' },
-    emerald: { 500:'#e4e4e7' }, amber: { 400:'#d4d4d8' }
-  } } } }
+(function(){
+  try{
+    var t=localStorage.getItem('theme');
+    if(t==='dark')document.documentElement.dataset.theme='dark';
+  }catch(e){}
+})();
 </script>
 <style>
-:root{--line:rgba(255,255,255,.09);--mute:#a3a3a3}
-html{background:#050505}
-body{font-family:'Vazirmatn',sans-serif;background:#050505;color:#f5f5f5;overflow-x:hidden}
-::selection{background:#ffd23f;color:#050505}
-::-webkit-scrollbar{width:8px}::-webkit-scrollbar-track{background:#050505}
-::-webkit-scrollbar-thumb{background:#2c2c30;border-radius:4px}::-webkit-scrollbar-thumb:hover{background:#9b6bff}
-img{max-width:100%;height:auto;object-position:center}
-main,footer{position:relative;z-index:1}
-:focus-visible{outline:1px solid #4d8dff;outline-offset:3px}
+:root{
+  --bg:#f6f6f3;
+  --surface:#ffffff;
+  --surface-2:#efefe9;
+  --ink:#111113;
+  --ink-2:#4a4a52;
+  --mute:#767680;
+  --line:rgba(17,17,19,.09);
+  --line-strong:rgba(17,17,19,.2);
+  --accent:#2563eb;
+  --accent-soft:rgba(37,99,235,.09);
+  --radius:16px;
+  --radius-sm:10px;
+  --shadow:0 12px 32px -18px rgba(0,0,0,.12);
+  --nav-bg:rgba(246,246,243,.84);
+}
+[data-theme="dark"]{
+  --bg:#0b0b0d;
+  --surface:#131317;
+  --surface-2:#1b1b21;
+  --ink:#f4f4f6;
+  --ink-2:#c2c2cc;
+  --mute:#848491;
+  --line:rgba(255,255,255,.09);
+  --line-strong:rgba(255,255,255,.22);
+  --accent:#60a5fa;
+  --accent-soft:rgba(96,165,250,.13);
+  --shadow:0 18px 40px -20px rgba(0,0,0,.7);
+  --nav-bg:rgba(11,11,13,.82);
+}
 
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{
+  margin:0;
+  font-family:'Vazirmatn',system-ui,-apple-system,sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+}
+main{flex:1}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button,select{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+ul{margin:0;padding:0;list-style:none}
+h1,h2,h3,h4,p{margin:0}
+::selection{background:var(--accent);color:#fff}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 
-/* Glass */
-.glass-card{background:linear-gradient(135deg,rgba(255,255,255,.05),rgba(255,255,255,.014));backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
-.glass-nav{background:rgba(5,5,5,.55);backdrop-filter:blur(20px) saturate(150%);-webkit-backdrop-filter:blur(20px) saturate(150%);border-bottom:1px solid rgba(255,255,255,.06)}
-.page-view{transition:opacity .3s ease-in-out,transform .3s ease-in-out}
-.page-hidden{display:none;opacity:0;transform:translateY(10px)}
-.page-active{display:block;opacity:1;transform:none}
+.wrap{width:100%;max-width:1240px;margin:0 auto;padding:0 1.25rem}
+.icon{width:1.1em;height:1.1em;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
 
-/* Type */
-.tracking-widest{letter-spacing:0}
-h1,h2{font-weight:300!important}
-.font-black,.font-extrabold{font-weight:300}
-.font-bold{font-weight:500}
-.hover\:text-brand-400:hover,.hover\:text-brand-500:hover{color:#fff}
+/* Header */
+.site-header{
+  position:sticky;top:0;z-index:40;
+  background:var(--nav-bg);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.header-in{height:68px;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.brand{display:flex;align-items:center;gap:.75rem}
+.brand-mark{
+  width:38px;height:38px;border-radius:10px;
+  background:var(--ink);color:var(--bg);
+  display:grid;place-items:center;font-weight:800;font-size:1.1rem;
+  transition:transform .25s ease;
+}
+.brand:hover .brand-mark{transform:rotate(-6deg)}
+.brand-name{font-weight:700;font-size:.95rem;display:block;line-height:1.3}
+.brand-sub{font-size:.72rem;color:var(--mute);display:block}
 
-/* Template tokens re-mapped to glass / monochrome (resume, detail, about, contact) */
-[class*="bg-brand-"]:not(body):not(.h-full),[class*="from-brand-"]:not(.h-full){background:rgba(255,255,255,.05)!important;border:1px solid rgba(255,255,255,.13)!important;box-shadow:none!important;color:#f5f5f5;transition:background .4s,border-color .4s}
-[class*="bg-brand-"]:not(body):not(.h-full):hover,[class*="from-brand-"]:not(.h-full):hover{background:rgba(255,255,255,.11)!important;border-color:rgba(255,255,255,.3)!important}
-.h-full[class*="from-brand-"]{background:linear-gradient(90deg,rgba(255,255,255,.18),#fff)!important}
-.aspect-frame{display:block;width:100%;overflow:hidden;background:#08080a}
-.aspect-frame img{width:100%;height:100%;object-fit:contain}
-#detail-approach-image,#detail-typo-sample-image,#detail-typo-desc-image{aspect-ratio:1/1;object-fit:contain;height:auto;background:#08080a}
-#modal-img{width:min(92vw,88svh);height:min(92vw,88svh);aspect-ratio:1/1;object-fit:contain;max-height:none}
-#image-modal{background:rgba(3,3,3,.92)}
+.nav{display:flex;align-items:center;gap:.25rem}
+.nav-link{
+  padding:.45rem .85rem;border-radius:999px;font-size:.84rem;font-weight:500;
+  color:var(--ink-2);transition:background .2s,color .2s;
+}
+.nav-link:hover,.nav-link.is-active{color:var(--ink);background:var(--surface-2)}
+
+.header-actions{display:flex;align-items:center;gap:.5rem}
+.icon-btn{
+  width:38px;height:38px;border-radius:999px;
+  border:1px solid var(--line);background:var(--surface);
+  display:grid;place-items:center;color:var(--ink-2);
+  transition:border-color .2s,color .2s,transform .2s;
+}
+.icon-btn:hover{border-color:var(--line-strong);color:var(--ink);transform:translateY(-1px)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
+  padding:.58rem 1.15rem;border-radius:999px;
+  font-size:.83rem;font-weight:600;
+  border:1px solid var(--line);background:var(--surface);color:var(--ink);
+  transition:background .2s,color .2s,border-color .2s,transform .2s;
+}
+.btn:hover{border-color:var(--line-strong);transform:translateY(-1px)}
+.btn-primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn-primary:hover{opacity:.88;border-color:var(--ink)}
+.btn-sm{padding:.42rem .85rem;font-size:.78rem}
+
+.menu-btn{display:none}
+.mobile-drawer{
+  display:none;position:fixed;inset:68px 0 0 0;z-index:39;
+  background:var(--bg);padding:1.5rem 1.25rem;border-top:1px solid var(--line);
+  flex-direction:column;gap:.5rem;
+}
+.mobile-drawer.open{display:flex}
+.mobile-drawer a{padding:.85rem 1rem;border-radius:var(--radius-sm);font-weight:600;border:1px solid var(--line);background:var(--surface)}
+
+/* Views */
+.page-view{display:none;animation:fadeIn .25s ease}
+.page-view.is-active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 
 /* Hero */
-.hero{position:relative;display:flex;align-items:center;justify-content:center;padding:1.5rem 1rem .5rem;overflow:hidden}
-.hero-in{position:relative;z-index:2;text-align:center;width:100%;max-width:60rem}
-.hero h1{font-size:clamp(1.15rem,4.7vw,3.7rem);line-height:1.5;white-space:nowrap;font-weight:900!important;background:linear-gradient(100deg,#4d8dff 0%,#9b6bff 30%,#ff4d5e 62%,#ffd23f 85%,#ffffff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 28px rgba(155,107,255,.3))}
-.hero h1 span{display:inline}
-.hero p{margin:.4rem auto 0;max-width:34rem;color:var(--mute);font-weight:300;line-height:2.1;font-size:clamp(.9rem,1.5vw,1.05rem)}
-.cue-link{display:inline-flex;flex-direction:column;align-items:center;gap:.9rem;margin-top:3.2rem;font-size:.78rem;color:#bdbdbd}
-.cue{width:1px;height:58px;background:linear-gradient(#ffd23f,#ff4d5e,transparent);opacity:.55}
+.hero{padding:clamp(2.5rem,6vw,4.5rem) 0 2rem;border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:1.35fr .65fr;gap:2rem;align-items:end}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.45rem;
+  font-size:.76rem;font-weight:600;color:var(--mute);
+  padding:.3rem .75rem;border-radius:999px;border:1px solid var(--line);background:var(--surface);
+  margin-bottom:1.1rem;
+}
+.dot{width:7px;height:7px;border-radius:50%;background:#10b981}
+.hero h1{
+  font-size:clamp(1.7rem,4vw,3.15rem);
+  font-weight:800;line-height:1.28;letter-spacing:-.02em;
+}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero-desc{margin-top:1rem;max-width:38rem;color:var(--ink-2);font-size:clamp(.92rem,1.3vw,1.03rem)}
+.hero-meta{display:flex;flex-direction:column;align-items:flex-end;gap:1rem;text-align:left}
+.hero-stats{display:flex;gap:1.5rem}
+.stat strong{display:block;font-size:1.25rem;font-weight:800;line-height:1.2}
+.stat span{font-size:.74rem;color:var(--mute)}
 
-/* Controls */
-.chip{padding:.55rem 1.15rem;border-radius:999px;font-size:.8rem;color:#a3a3a3;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.02);transition:color .3s,border-color .3s,background .3s}
-.chip:hover{color:#fff;border-color:rgba(255,255,255,.32)}
-.chip.is-on{color:#050505;background:#fff;border-color:#fff;box-shadow:0 0 22px -6px rgba(77,141,255,.7)}
-.sel{appearance:none;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.12);color:#e5e5e5;font-size:.75rem;border-radius:999px;padding:.5rem 1rem .5rem 2rem;cursor:pointer}
-.sel option{background:#0a0a0a}
-.seg{display:flex;gap:.25rem;padding:.25rem;border-radius:999px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.02)}
-.seg .chip{border-color:transparent;padding:.4rem .9rem;font-size:.75rem}
-.ctl-row{padding-top:1.2rem;border-top:1px solid rgba(255,255,255,.07)}
+/* Filter & Controls */
+.controls{padding:1.5rem 0 1.25rem}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:1rem}
+.chip{
+  padding:.48rem .95rem;border-radius:999px;font-size:.8rem;font-weight:500;
+  color:var(--ink-2);background:var(--surface);border:1px solid var(--line);
+  transition:all .18s ease;
+}
+.chip:hover{color:var(--ink);border-color:var(--line-strong)}
+.chip.is-on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 
-/* Main artwork */
-.stage-frame{position:relative;margin:0 auto;width:min(88vw,66svh,640px);padding:clamp(8px,1.4vw,16px);border-radius:28px;background:linear-gradient(135deg,rgba(255,255,255,.06),rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 60px 120px -40px rgba(0,0,0,.95),0 0 140px -30px rgba(155,107,255,.18);cursor:pointer}
-.stage-canvas{position:relative;width:100%;aspect-ratio:1/1;overflow:hidden;border-radius:16px;background:#08080a}
-.stage-canvas .layer{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;max-width:none}
-.stage-cap{text-align:center;margin:1.7rem auto 0;max-width:36rem;min-height:6.4rem}
-.cap-tag{display:inline-block;font-size:.7rem;color:#bdbdbd;border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:.2rem .85rem}
-.cap-title{font-size:clamp(1.1rem,2.3vw,1.55rem);font-weight:300;margin:.85rem 0 .3rem;color:#fff;line-height:1.7}
-.cap-meta{font-size:.8rem;color:#8a8a8a;margin-top:.6rem}
-.cap-title+.cap-meta{margin-top:0}
-.cap-link{margin-top:.9rem;font-size:.8rem;color:#e5e5e5;border-bottom:1px solid rgba(255,255,255,.25);padding-bottom:2px;transition:border-color .3s}
-.cap-link:hover{border-color:#fff}
+.toolbar{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem;
+  padding-top:.9rem;border-top:1px solid var(--line);
+}
+.toolbar-left{display:flex;flex-wrap:wrap;align-items:center;gap:.65rem}
+.select-wrap{position:relative;display:inline-flex;align-items:center}
+.select-wrap label{font-size:.76rem;color:var(--mute);margin-left:.4rem}
+.sel{
+  appearance:none;background:var(--surface);border:1px solid var(--line);
+  border-radius:999px;padding:.42rem .9rem .42rem 2rem;font-size:.78rem;font-weight:500;
+}
+.sel:hover{border-color:var(--line-strong)}
+.select-wrap .chev{position:absolute;left:.75rem;pointer-events:none;color:var(--mute);width:14px;height:14px}
 
-/* Cover flow */
-.cf{position:relative;direction:ltr}.cf-item:hover{border-color:rgba(255,255,255,.8)}
-.cf-track{position:relative;height:280px;perspective:1100px;touch-action:pan-y;cursor:grab;user-select:none;outline:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent)}
-.cf-track:active{cursor:grabbing}
-.cf-item{position:absolute;top:50%;left:50%;width:132px;height:132px;margin:-66px 0 0 -66px;cursor:pointer;border-radius:10px;overflow:hidden;background:#0b0b0d;border:1px solid rgba(255,255,255,.12);will-change:transform,opacity,filter;box-shadow:0 22px 40px -18px rgba(0,0,0,.9)}
-.cf-item img{width:100%;height:100%;object-fit:contain;pointer-events:none;max-width:none}
-.cf-item.on{border-color:rgba(255,255,255,.7);box-shadow:0 0 44px -8px rgba(77,141,255,.55),0 0 70px -14px rgba(255,77,94,.35),0 22px 40px -18px rgba(0,0,0,.9)}
-.cf-ctl{display:flex;justify-content:center;align-items:center;gap:1.4rem;margin-top:.4rem}
-.cf-btn{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:.7rem;color:#d4d4d4;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03);backdrop-filter:blur(10px);transition:border-color .3s,color .3s}
-.cf-btn:hover{border-color:rgba(255,255,255,.45);color:#fff}
-.cf-count{font-size:.75rem;color:#a3a3a3;min-width:4.5rem;text-align:center;direction:rtl}
-@media(max-width:640px){.cf-item{width:100px;height:100px;margin:-50px 0 0 -50px}.cf-track{height:220px}}
+.seg{
+  display:inline-flex;padding:3px;border-radius:999px;
+  background:var(--surface-2);border:1px solid var(--line);
+}
+.seg button{
+  display:inline-flex;align-items:center;gap:.35rem;
+  padding:.34rem .8rem;border-radius:999px;font-size:.76rem;font-weight:600;color:var(--mute);
+  transition:background .2s,color .2s;
+}
+.seg button.is-on{background:var(--surface);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.08)}
 
-/* Project cards */
-.work{position:relative;cursor:pointer;border-radius:22px;padding:7px;background:linear-gradient(135deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.1);transition:transform .5s cubic-bezier(.16,.8,.2,1),border-color .4s,box-shadow .5s;will-change:transform}
-.work::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:3;opacity:0;transition:opacity .4s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.24),transparent 60%);mix-blend-mode:overlay}
-.work:hover{border-color:rgba(255,255,255,.55);box-shadow:0 26px 60px -22px rgba(77,141,255,.55),0 0 0 1px rgba(255,255,255,.12)}
-.work:hover::before{opacity:1}
-.work-img{position:relative;aspect-ratio:1/1;border-radius:16px;overflow:hidden;background:#08080a}
-.work-img img{width:100%;height:100%;object-fit:contain;transition:transform 1.1s cubic-bezier(.16,.8,.2,1),filter .6s}
-.work:hover .work-img img{transform:scale(1.07);filter:saturate(1.12)}
-.work-cat{position:absolute;top:10px;right:10px;z-index:2;font-size:.68rem;padding:.2rem .7rem;border-radius:999px;color:#fff;background:rgba(5,5,5,.5);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(10px)}
-.work-go{position:absolute;top:10px;left:10px;z-index:2;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:.65rem;color:#fff;background:rgba(5,5,5,.5);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(10px);transition:all .4s}
-.work:hover .work-go{background:#fff;color:#050505;transform:rotate(45deg) scale(1.12)}
-.work-info{position:absolute;inset:auto 0 0 0;z-index:2;padding:2.6rem .9rem .8rem;background:linear-gradient(0deg,rgba(5,5,5,.93),rgba(5,5,5,.55) 55%,transparent)}
-.work-info h3{font-size:.88rem;font-weight:500;color:#fff;line-height:1.7;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.work-info small{display:block;font-size:.68rem;color:#a3a3a3}
-.work-info p{font-size:.72rem;line-height:1.8;color:#d4d4d4;max-height:0;opacity:0;overflow:hidden;transition:max-height .6s,opacity .5s,margin .5s}
-.work:hover .work-info p{max-height:4.6rem;opacity:1;margin-top:.45rem}
-.work.tile{padding:5px;border-radius:18px}
-.work.tile .work-cat,.work.tile .work-info p{display:none}
-.work.tile .work-info{opacity:0;transition:opacity .4s}
-.work.tile:hover .work-info{opacity:1}
+/* Projects Grid */
+.grid-section{padding-bottom:3.5rem}
+.projects-grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:1.25rem;
+}
+.projects-grid.is-gallery{
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:.75rem;
+}
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;cursor:pointer;
+  transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease;
+  display:flex;flex-direction:column;
+}
+.card:hover{transform:translateY(-4px);border-color:var(--line-strong);box-shadow:var(--shadow)}
+.card-media{
+  position:relative;aspect-ratio:1/1;background:var(--surface-2);overflow:hidden;
+}
+.card-media img{
+  width:100%;height:100%;object-fit:contain;padding:.5rem;
+  transition:transform .45s cubic-bezier(.2,.8,.2,1);
+}
+.card:hover .card-media img{transform:scale(1.04)}
+.card-body{padding:.9rem 1rem 1rem;display:flex;flex-direction:column;gap:.35rem;flex:1}
+.card-meta{display:flex;align-items:center;justify-content:space-between;gap:.5rem;font-size:.72rem;color:var(--mute)}
+.tag{
+  display:inline-block;padding:.15rem .55rem;border-radius:999px;
+  background:var(--surface-2);color:var(--ink-2);font-weight:600;font-size:.7rem;
+}
+.card-title{font-size:.9rem;font-weight:700;line-height:1.5;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card-desc{font-size:.76rem;color:var(--mute);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:.1rem}
 
-/* Buttons & links: clear affordance + hover */
-button,a[href],.sel{cursor:pointer}
-.btn.btn.btn{border:1px solid rgba(255,255,255,.26)!important;background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.04))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 8px 20px -10px rgba(0,0,0,.9)!important;color:#f5f5f5!important;transition:transform .3s,background .3s,color .3s,box-shadow .3s,border-color .3s}
-.btn.btn.btn:hover{background:#fff!important;color:#050505!important;border-color:#fff!important;transform:translateY(-2px);box-shadow:0 0 0 4px rgba(255,255,255,.1),0 14px 34px -10px rgba(77,141,255,.65)!important}
-.btn.btn.btn:hover *{color:#050505!important}
-.btn.btn.btn:active{transform:translateY(0) scale(.97)}
-.btn i{transition:transform .3s}.btn:hover i.fa-arrow-left{transform:translateX(-4px)}.btn:hover i.fa-arrow-right{transform:translateX(4px)}
-header nav a{border:1px solid transparent;transition:background .3s,border-color .3s,box-shadow .3s,color .3s}
-header nav a:hover{background:rgba(255,255,255,.1)!important;border-color:rgba(255,255,255,.3);color:#fff!important;box-shadow:0 0 26px -6px rgba(155,107,255,.6)}
-header nav a:hover i{color:#fff}
-header>div>a:first-child{transition:opacity .3s}header>div>a:first-child:hover{opacity:.8}
-footer a{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.18);transition:all .3s}
-footer a:hover{background:#fff;color:#050505!important;border-color:#fff;transform:translateY(-3px);box-shadow:0 10px 26px -8px rgba(255,77,94,.6)}
-.chip{cursor:pointer}
-.chip:not(.is-on):hover{background:rgba(255,255,255,.13);border-color:rgba(255,255,255,.5);color:#fff;transform:translateY(-1px);box-shadow:0 8px 22px -10px rgba(255,210,63,.5)}
-.chip.is-on:hover{box-shadow:0 0 26px rgba(255,255,255,.4)}
-.sel:hover{border-color:rgba(255,255,255,.5);background:rgba(255,255,255,.09)}
-.cf-btn:hover,.gal-arrow:hover{background:#fff;color:#050505;transform:scale(1.1)}
-#image-modal>button{width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.06);display:grid;place-items:center;font-size:1.25rem!important;transition:all .3s}
-#image-modal>button:hover{background:#fff;color:#050505!important;transform:rotate(90deg)}
+.projects-grid.is-gallery .card{border-radius:var(--radius-sm)}
+.projects-grid.is-gallery .card-media img{padding:.25rem}
+.projects-grid.is-gallery .card-body{padding:.55rem .7rem}
+.projects-grid.is-gallery .card-desc,.projects-grid.is-gallery .card-meta{display:none}
+.projects-grid.is-gallery .card-title{font-size:.78rem;-webkit-line-clamp:1}
 
-/* Project page */
-.info-row{display:flex;flex-wrap:wrap;border:1px solid rgba(255,255,255,.08);border-radius:16px;background:rgba(5,5,5,.35)}
-.info-cell{flex:1 1 120px;min-width:0;padding:.55rem .85rem;border-inline-start:1px solid rgba(255,255,255,.07)}
-.info-cell:first-child{border:0}.info-cell.wide{flex:2 1 190px}
-.info-cell.act{flex:0 0 auto;display:flex;align-items:center;gap:.4rem}
-.info-l{display:block;font-size:.68rem;color:#8a8a8a;margin-bottom:.15rem}.info-l i{margin-left:.3rem}
-.info-v{font-size:.8rem;font-weight:700;color:#e5e5e5;line-height:1.7}
-.gal{width:min(92vw,58svh,540px);margin:0 auto}
-.gal .stage-frame{width:100%;cursor:zoom-in}
-.gal-arrow{position:absolute;top:50%;margin-top:-20px;z-index:5;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;background:rgba(5,5,5,.55);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(10px);transition:all .3s}
-.gal-arrow.l{left:calc(clamp(8px,1.4vw,16px) + 10px)}.gal-arrow.r{right:calc(clamp(8px,1.4vw,16px) + 10px)}
-.gal-count{position:absolute;bottom:calc(clamp(8px,1.4vw,16px) + 10px);left:calc(clamp(8px,1.4vw,16px) + 10px);z-index:5;font-size:.7rem;padding:.2rem .7rem;border-radius:999px;background:rgba(5,5,5,.55);border:1px solid rgba(255,255,255,.2);color:#e5e5e5}
-.thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;margin-top:.9rem}
-.thumb{position:relative;aspect-ratio:1/1;border-radius:12px;overflow:hidden;background:#08080a;border:1px solid rgba(255,255,255,.12);opacity:.55;padding:0;transition:opacity .4s,transform .4s,border-color .4s,box-shadow .4s}
-.thumb img{width:100%;height:100%;object-fit:contain;max-width:none}
-.thumb:hover{opacity:1;transform:translateY(-3px);border-color:rgba(255,255,255,.6)}
-.thumb.on{opacity:1;border-color:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.25),0 0 30px -6px rgba(155,107,255,.6)}
+.empty-box{
+  text-align:center;padding:3rem 1rem;background:var(--surface);
+  border:1px dashed var(--line-strong);border-radius:var(--radius);color:var(--mute);
+}
 
+/* Lightweight Reel Showcase */
+.reel-sec{padding:3rem 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--surface-2)}
+.sec-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1.25rem}
+.sec-title{font-size:1.15rem;font-weight:800}
+.sec-sub{font-size:.8rem;color:var(--mute)}
+.reel-track{
+  display:flex;gap:.9rem;overflow-x:auto;scroll-snap-type:x mandatory;
+  padding-bottom:.5rem;scrollbar-width:thin;
+}
+.reel-item{
+  flex:0 0 210px;scroll-snap-align:start;
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-sm);
+  overflow:hidden;cursor:pointer;transition:border-color .2s,transform .2s;
+}
+.reel-item:hover{border-color:var(--line-strong);transform:translateY(-2px)}
+.reel-item img{width:100%;aspect-ratio:1/1;object-fit:contain;padding:.35rem;background:var(--surface)}
+.reel-cap{padding:.45rem .65rem;font-size:.73rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-top:1px solid var(--line)}
 
-/* Resume: collapsible job details */
-.job-more{margin-top:.5rem}
-.job-toggle{margin-top:.6rem;cursor:pointer;display:inline-flex;align-items:center;gap:.4rem;font-size:.72rem;color:#a3a3a3;border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:.25rem .8rem;transition:color .3s,border-color .3s,background .3s}
-.job-toggle::after{content:"+";font-size:.9rem;line-height:1}
-.job-toggle[aria-expanded="true"]::after{content:"−"}
-.job-toggle:hover{color:#fff;border-color:rgba(255,255,255,.4);background:rgba(255,255,255,.06)}
-.job-list{margin-top:.2rem;display:grid;gap:.4rem;font-size:.8rem;line-height:1.9;color:#cfcfd4}
-.job-list li{position:relative;padding-right:1rem}
-.job-list li::before{content:"";position:absolute;right:0;top:.85em;width:5px;height:1px;background:#8a8a8a}
-.job-wins-t{margin-top:.9rem;font-size:.75rem;font-weight:700;color:#e5e5e5}
+/* About & Contact */
+.about-sec{padding:4rem 0}
+.about-box{
+  background:var(--surface);border:1px solid var(--line);border-radius:20px;
+  padding:clamp(1.5rem,4vw,2.75rem);
+  display:grid;grid-template-columns:180px 1fr;gap:2.25rem;align-items:center;
+}
+.about-photo{
+  width:180px;height:180px;border-radius:16px;object-fit:cover;
+  border:1px solid var(--line);background:var(--surface-2);
+}
+.about-kicker{font-size:.76rem;font-weight:700;color:var(--accent);display:block;margin-bottom:.35rem}
+.about-box h2{font-size:clamp(1.25rem,2.4vw,1.75rem);font-weight:800;margin-bottom:.75rem}
+.about-box p{color:var(--ink-2);font-size:.92rem;max-width:44rem;margin-bottom:1.25rem}
+.about-actions{display:flex;flex-wrap:wrap;gap:.65rem}
 
-@media(prefers-reduced-motion:reduce){.neb{animation:none}.scroll-smooth{scroll-behavior:auto}}
-@media print{.job-extra[hidden]{display:block!important}.job-toggle{display:none!important}#cosmos,.hero,header,footer,.no-print{display:none!important}body{background:#fff!important;color:#000!important}.glass-card{background:#fff!important;border:1px solid #ccc!important;color:#000!important;box-shadow:none!important}.text-white,.text-slate-300,.text-slate-400{color:#111!important}}
-/* ===== Minimal black & white · glass / liquid glass ===== */
-:root{--sky:#0a9bff;--vio:#8b5cf6;--red:#ff3b4e;--yel:#ffd60a}
-html,body{background:#f2f2ef}
-::selection{background:var(--yel);color:#0b0b0d}
-::-webkit-scrollbar-track{background:#f2f2ef}::-webkit-scrollbar-thumb{background:#b9b9b6}::-webkit-scrollbar-thumb:hover{background:var(--sky)}
-:focus-visible{outline:2px solid var(--sky);outline-offset:3px}
-body{color:#0e0e10}
-main,footer{z-index:auto}
-.band{position:relative;overflow:hidden;isolation:isolate;background:var(--bg);color:var(--ink)}
-.band::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--orbs)}
-.sec-light{--bg:#f2f2ef;--ink:#0e0e10;--ink2:#3a3a40;--mute:#6c6c74;--line:rgba(0,0,0,.1);--mute:#6c6c74;
- --orbs:radial-gradient(38vw 30vw at 10% 6%,rgba(0,0,0,.09),transparent 70%),radial-gradient(34vw 28vw at 92% 45%,rgba(0,0,0,.08),transparent 70%),radial-gradient(40vw 30vw at 35% 98%,#fff,transparent 70%),radial-gradient(30vw 20vw at 70% 8%,#fff,transparent 70%)}
-.sec-dark{--bg:#0b0b0d;--ink:#f4f4f2;--ink2:#cfcfd2;--mute:#9a9aa2;--line:rgba(255,255,255,.1);
- --orbs:radial-gradient(38vw 30vw at 88% 10%,rgba(255,255,255,.09),transparent 70%),radial-gradient(34vw 28vw at 8% 60%,rgba(255,255,255,.07),transparent 70%),radial-gradient(40vw 30vw at 60% 100%,rgba(255,255,255,.06),transparent 70%)}
+.contact-sec{
+  padding:3.5rem 0 4.5rem;border-top:1px solid var(--line);text-align:center;
+}
+.contact-sec h2{font-size:clamp(1.4rem,3vw,2.1rem);font-weight:800;margin-bottom:.5rem}
+.contact-sec p{color:var(--mute);margin-bottom:1.5rem;font-size:.92rem}
 
-/* floating liquid-glass header */
-header.glass-nav{top:.75rem;margin:.75rem auto 0;width:calc(100% - 1.5rem);max-width:80rem;border-radius:999px;background:linear-gradient(135deg,rgba(24,24,28,.72),rgba(10,10,12,.55));border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(26px) saturate(180%);-webkit-backdrop-filter:blur(26px) saturate(180%);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(255,255,255,.05),0 18px 40px -18px rgba(0,0,0,.5)}
-header nav a:hover{box-shadow:0 0 24px -8px var(--sky)}
+/* Project Detail Page */
+.detail-page{padding:2rem 0 4rem}
+.back-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem}
+.detail-hero{
+  background:var(--surface);border:1px solid var(--line);border-radius:20px;
+  padding:clamp(1.25rem,3vw,2rem);margin-bottom:1.5rem;
+}
+.detail-top{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem;margin-bottom:.75rem}
+.detail-hero h1{font-size:clamp(1.35rem,3vw,2.1rem);font-weight:800;line-height:1.35}
+.detail-summary{color:var(--ink-2);font-size:.94rem;margin-top:.5rem;max-width:52rem}
 
-/* liquid glass cards (both themes) */
-.glass-card,.stage-frame,.work,.info-row{position:relative;backdrop-filter:blur(26px) saturate(180%);-webkit-backdrop-filter:blur(26px) saturate(180%)}
-.glass-card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(120deg,rgba(255,255,255,.22),transparent 28%,transparent 72%,rgba(255,255,255,.08));mix-blend-mode:overlay}
-.sec-light .glass-card,.sec-light .stage-frame,.sec-light .work,.sec-light .info-row{background:linear-gradient(135deg,rgba(255,255,255,.78),rgba(255,255,255,.34));border:1px solid rgba(255,255,255,.95);box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 rgba(0,0,0,.05),0 24px 50px -24px rgba(0,0,0,.28)}
-.sec-light .glass-card::after{mix-blend-mode:soft-light;background:linear-gradient(120deg,rgba(255,255,255,.9),transparent 30%,transparent 70%,rgba(255,255,255,.4))}
+.meta-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+  gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;
+  margin-top:1.25rem;
+}
+.meta-cell{background:var(--surface);padding:.75rem .9rem}
+.meta-l{display:block;font-size:.7rem;color:var(--mute);margin-bottom:.2rem}
+.meta-v{font-size:.82rem;font-weight:700;color:var(--ink)}
+.swatches{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.15rem}
+.swatch{
+  width:22px;height:22px;border-radius:50%;border:1px solid var(--line-strong);
+  position:relative;cursor:pointer;transition:transform .15s;
+}
+.swatch:hover{transform:scale(1.15)}
 
-/* light-section text & parts */
-.sec-light .text-white,.sec-light h1,.sec-light h2,.sec-light .cap-title,.sec-light .info-v{color:var(--ink)}
-.sec-light .text-slate-200,.sec-light .text-slate-300,.sec-light .job-list{color:var(--ink2)}
-.sec-light .text-slate-400,.sec-light .text-slate-500,.sec-light .cap-meta,.sec-light .info-l,.sec-light .cap-tag{color:var(--mute)}
-.sec-light .text-brand-400,.sec-light .text-brand-500{color:var(--ink)}
-.sec-light [class*="hover:text-brand"]:hover{color:var(--sky)}
-.sec-light [class*="border-slate-"]{border-color:rgba(0,0,0,.1)}
-.sec-light [class*="bg-dark-"]{background:rgba(255,255,255,.55)!important}
-.sec-light [class*="bg-brand-"]:not(body):not(.h-full),.sec-light [class*="from-brand-"]:not(.h-full){background:rgba(255,255,255,.55)!important;border:1px solid rgba(0,0,0,.1)!important;color:var(--ink)}
-.sec-light [class*="bg-brand-"]:not(body):not(.h-full):hover{background:rgba(255,255,255,.9)!important;border-color:rgba(0,0,0,.3)!important}
-.sec-light .h-full[class*="from-brand-"]{background:linear-gradient(90deg,var(--sky),var(--vio))!important}
-.sec-light .work-img,.sec-light .stage-canvas,.sec-light .thumb,.sec-light .aspect-frame,.sec-light #detail-approach-image,.sec-light #detail-typo-sample-image,.sec-light #detail-typo-desc-image{background:#e4e4e1}
-.sec-light .info-cell,.sec-light .ctl-row{border-color:rgba(0,0,0,.09)}
-.sec-light .job-toggle,.sec-light .cap-link{color:var(--ink2);border-color:rgba(0,0,0,.2)}
-.sec-light .cap-tag{border-color:rgba(0,0,0,.14)}
-.sec-light .thumb{border-color:rgba(0,0,0,.14)}
-.sec-light .thumb:hover{border-color:var(--ink)}
-.sec-light .thumb.on{border-color:var(--ink);box-shadow:0 0 0 2px rgba(10,155,255,.35),0 0 26px -6px var(--sky)}
-.sec-light .gal-count{color:#fff}
+/* Detail Gallery */
+.viewer-card{
+  background:var(--surface);border:1px solid var(--line);border-radius:20px;
+  padding:1.25rem;margin-bottom:1.5rem;
+}
+.viewer-stage{
+  position:relative;max-width:580px;margin:0 auto;aspect-ratio:1/1;
+  background:var(--surface-2);border-radius:14px;overflow:hidden;border:1px solid var(--line);
+  cursor:zoom-in;
+}
+.viewer-stage img{width:100%;height:100%;object-fit:contain;padding:.5rem}
+.viewer-nav{
+  position:absolute;top:50%;transform:translateY(-50%);
+  width:38px;height:38px;border-radius:50%;background:var(--surface);
+  border:1px solid var(--line-strong);display:grid;place-items:center;
+  box-shadow:0 4px 14px rgba(0,0,0,.15);
+}
+.viewer-nav.prev{right:.75rem}
+.viewer-nav.next{left:.75rem}
+.viewer-count{
+  position:absolute;bottom:.75rem;left:.75rem;
+  font-size:.72rem;font-weight:600;padding:.2rem .65rem;border-radius:999px;
+  background:var(--ink);color:var(--bg);
+}
+.thumbs{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin-top:1rem;
+}
+.thumb{
+  width:64px;height:64px;border-radius:10px;overflow:hidden;
+  background:var(--surface-2);border:2px solid transparent;opacity:.6;
+  transition:opacity .2s,border-color .2s;padding:2px;
+}
+.thumb img{width:100%;height:100%;object-fit:contain}
+.thumb:hover,.thumb.on{opacity:1}
+.thumb.on{border-color:var(--ink)}
 
-/* controls on light */
-.sec-light .chip{color:var(--mute);background:rgba(255,255,255,.55);border-color:rgba(0,0,0,.1);backdrop-filter:blur(14px)}
-.sec-light .chip:not(.is-on):hover{color:var(--ink);background:rgba(255,255,255,.95);border-color:rgba(0,0,0,.3);box-shadow:0 8px 22px -12px rgba(0,0,0,.35)}
-.sec-light .chip.is-on{color:#fff;background:var(--ink);border-color:var(--ink);box-shadow:none}
-.chip.is-on::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--sky);margin-left:.45rem;vertical-align:middle}
-.sec-light .seg{background:rgba(255,255,255,.45);border-color:rgba(0,0,0,.08)}
-.sec-light .sel{background:rgba(255,255,255,.6);border-color:rgba(0,0,0,.12);color:var(--ink)}
-.sec-light .sel:hover{background:#fff;border-color:rgba(0,0,0,.35)}
-.sec-light .sel option{background:#fff;color:#0e0e10}
-.sec-light .btn.btn.btn{background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,.55))!important;border:1px solid rgba(255,255,255,.95)!important;color:var(--ink)!important;box-shadow:inset 0 1px 0 #fff,0 10px 24px -12px rgba(0,0,0,.35)!important}
-.sec-light .btn.btn.btn:hover{background:var(--ink)!important;color:#fff!important;border-color:var(--ink)!important;box-shadow:0 0 0 4px rgba(10,155,255,.2),0 14px 30px -10px rgba(10,155,255,.6)!important}
-.sec-light .btn.btn.btn *{color:inherit!important}
-.sec-light .btn.btn.btn:hover *{color:#fff!important}
-.btn.btn.btn:hover{box-shadow:0 0 0 4px rgba(10,155,255,.18),0 14px 34px -10px rgba(10,155,255,.7)!important}
-.sec-dark .btn.btn.btn{backdrop-filter:blur(20px) saturate(160%)}
-footer.sec-light a{color:var(--ink2)!important;border-color:rgba(0,0,0,.15);background:rgba(255,255,255,.5)}
-footer.sec-light a:hover{background:var(--ink);color:#fff!important;border-color:var(--ink);box-shadow:0 10px 24px -8px rgba(10,155,255,.6)}
-footer.sec-light p{color:var(--mute)}
+/* Case Study 2-Col */
+.case-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-bottom:2rem}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:1.5rem}
+.panel h2{font-size:1.05rem;font-weight:800;margin-bottom:1rem;display:flex;align-items:center;gap:.5rem}
+.prose{color:var(--ink-2);font-size:.9rem;line-height:1.85}
+.prose p+p{margin-top:.75rem}
+.case-img{
+  margin-top:1rem;max-width:280px;border-radius:12px;border:1px solid var(--line);
+  background:var(--surface-2);cursor:zoom-in;
+}
+.typo-specs{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-bottom:1rem;
+}
+.typo-spec{background:var(--surface-2);padding:.65rem .75rem;border-radius:10px;border:1px solid var(--line)}
+.typo-spec span{display:block;font-size:.69rem;color:var(--mute)}
+.typo-spec strong{font-size:.8rem}
 
-/* hero */
-.hero h1{background:none;-webkit-text-fill-color:var(--ink);color:var(--ink);filter:none;font-weight:700!important}
-.hero h1 span:last-child{background:linear-gradient(100deg,var(--sky),var(--vio));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
-.hero p{color:var(--mute)}
-.hero-in::after{content:"";display:block;width:60px;height:4px;margin:1.3rem auto 0;border-radius:4px;background:linear-gradient(90deg,var(--sky) 0 25%,var(--vio) 25% 50%,var(--red) 50% 75%,var(--yel) 75%)}
+.proj-pager{
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  padding-top:1.5rem;border-top:1px solid var(--line);
+}
+.pager-btn{
+  display:flex;align-items:center;gap:.75rem;padding:.75rem 1.1rem;
+  background:var(--surface);border:1px solid var(--line);border-radius:14px;
+  max-width:48%;transition:border-color .2s;
+}
+.pager-btn:hover{border-color:var(--line-strong)}
+.pager-btn small{display:block;font-size:.7rem;color:var(--mute)}
+.pager-btn strong{font-size:.84rem;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
-/* work cards */
-.work:hover{border-color:rgba(0,0,0,.35);box-shadow:inset 0 1px 0 #fff,0 28px 60px -24px rgba(10,155,255,.45)}
-.work:hover .work-go{background:var(--red);border-color:var(--red);color:#fff}
-.sec-light .work::before{mix-blend-mode:soft-light}
+/* Resume Page */
+.resume-page{padding:2rem 0 4rem}
+.resume-head{
+  background:var(--surface);border:1px solid var(--line);border-radius:20px;
+  padding:clamp(1.25rem,3vw,2.25rem);margin-bottom:1.5rem;
+  display:grid;grid-template-columns:150px 1fr;gap:2rem;align-items:start;
+}
+.resume-photo{width:150px;height:150px;border-radius:16px;object-fit:cover;border:1px solid var(--line)}
+.resume-name{font-size:clamp(1.6rem,3vw,2.25rem);font-weight:900;line-height:1.2}
+.resume-role{color:var(--accent);font-weight:600;font-size:.95rem;margin:.3rem 0 .9rem}
+.resume-bio{font-size:.88rem;color:var(--ink-2);line-height:1.85;margin-bottom:1rem}
+.contact-pills{display:flex;flex-wrap:wrap;gap:.45rem}
+.contact-pill{
+  display:inline-flex;align-items:center;gap:.4rem;font-size:.76rem;
+  padding:.38rem .75rem;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);
+}
+.contact-pill:hover{border-color:var(--line-strong)}
 
-/* cover flow in dark band */
-.cf-item.on{border-color:rgba(255,255,255,.75);box-shadow:0 0 44px -10px var(--sky),0 22px 40px -18px rgba(0,0,0,.9)}
-.cf-btn:hover,.gal-arrow:hover{background:#fff;color:#0b0b0d}
+.resume-layout{display:grid;grid-template-columns:1.65fr 1fr;gap:1.5rem;align-items:start}
+.resume-col{display:flex;flex-direction:column;gap:1.5rem}
+.r-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:1.5rem}
+.r-title{
+  font-size:1rem;font-weight:800;padding-bottom:.75rem;margin-bottom:1.1rem;
+  border-bottom:1px solid var(--line);display:flex;align-items:center;gap:.5rem;
+}
 
-/* about stats: tiny colour accents */
-#about .grid>div:nth-child(1)>span:first-child{color:var(--sky)}
-#about .grid>div:nth-child(2)>span:first-child{color:var(--vio)}
-#about .grid>div:nth-child(3)>span:first-child{color:var(--red)}
-#about img{border-color:rgba(255,255,255,.9)}
-.sec-light span.bg-emerald-500{background:var(--yel)!important;border-color:transparent}
-.sec-dark span.bg-emerald-500{background:var(--yel)!important;color:#0b0b0d}
-#resume-page .bg-gradient-to-tr{background:linear-gradient(135deg,var(--sky),var(--vio),var(--red),var(--yel))!important}
+.timeline{display:flex;flex-direction:column;gap:1.35rem;border-right:2px solid var(--line);padding-right:1.25rem;margin-right:.35rem}
+.job{position:relative}
+.job::before{
+  content:"";position:absolute;right:calc(-1.25rem - 6px);top:.45rem;
+  width:10px;height:10px;border-radius:50%;background:var(--surface);border:2px solid var(--ink);
+}
+.job.is-current::before{background:var(--accent);border-color:var(--accent)}
+.job-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.5rem}
+.job-top h3{font-size:.92rem;font-weight:800}
+.job-date{font-size:.72rem;color:var(--mute);background:var(--surface-2);padding:.15rem .55rem;border-radius:999px;border:1px solid var(--line)}
+.job-org{font-size:.8rem;font-weight:600;color:var(--accent);margin:.2rem 0 .45rem}
+.job-list{display:grid;gap:.3rem;font-size:.8rem;color:var(--ink-2)}
+.job-list li{position:relative;padding-right:.85rem}
+.job-list li::before{content:"•";position:absolute;right:0;color:var(--mute)}
+.job-toggle{
+  margin-top:.55rem;font-size:.74rem;font-weight:600;color:var(--ink-2);
+  padding:.22rem .7rem;border-radius:999px;border:1px solid var(--line);background:var(--surface-2);
+}
+.job-toggle:hover{border-color:var(--line-strong);color:var(--ink)}
 
-/* ===== Softer rhythm: rounded floating panels instead of hard full-bleed strips ===== */
-html,body{background:#e6e6e2}
-::-webkit-scrollbar-track{background:#e6e6e2}
-.band{margin:.75rem;border-radius:2.25rem}
-.sec-light{--bg:#f8f8f6;--orbs:radial-gradient(36vw 28vw at 10% 6%,rgba(0,0,0,.045),transparent 70%),radial-gradient(34vw 26vw at 92% 50%,rgba(0,0,0,.04),transparent 70%),radial-gradient(40vw 30vw at 35% 100%,#fff,transparent 70%)}
-.sec-dark{--bg:#151517;--orbs:radial-gradient(36vw 28vw at 88% 8%,rgba(255,255,255,.06),transparent 70%),radial-gradient(34vw 26vw at 8% 70%,rgba(255,255,255,.045),transparent 70%)}
-.sec-light.band{box-shadow:inset 0 0 0 1px rgba(0,0,0,.05),0 30px 60px -40px rgba(0,0,0,.25)}
-.sec-dark.band{box-shadow:inset 0 0 0 1px rgba(255,255,255,.07),0 30px 60px -40px rgba(0,0,0,.5)}
-.sec-light .glass-card,.sec-light .stage-frame,.sec-light .work,.sec-light .info-row{background:linear-gradient(135deg,rgba(255,255,255,.9),rgba(255,255,255,.55));border-color:rgba(0,0,0,.06);box-shadow:inset 0 1px 0 #fff,0 18px 40px -26px rgba(0,0,0,.25)}
-@media(max-width:640px){.band{margin:.5rem;border-radius:1.6rem}}
+.edu-item,.award-item{
+  background:var(--surface-2);border:1px solid var(--line);border-radius:12px;
+  padding:.75rem .9rem;display:flex;justify-content:space-between;align-items:center;gap:.75rem;
+}
+.edu-item+.edu-item{margin-top:.65rem}
+.awards-grid{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.award-item h4,.edu-item h3{font-size:.82rem;font-weight:700}
+.award-item p,.edu-item p{font-size:.73rem;color:var(--mute)}
 
+.skill-bar{margin-bottom:.85rem}
+.skill-bar:last-child{margin-bottom:0}
+.skill-row{display:flex;justify-content:space-between;font-size:.78rem;font-weight:600;margin-bottom:.3rem}
+.skill-row span:last-child{color:var(--mute)}
+.track{height:6px;border-radius:999px;background:var(--surface-2);overflow:hidden;border:1px solid var(--line)}
+.fill{height:100%;background:var(--ink);border-radius:999px}
+
+.pill-list{display:flex;flex-wrap:wrap;gap:.4rem}
+.pill-item{font-size:.75rem;padding:.35rem .7rem;border-radius:8px;background:var(--surface-2);border:1px solid var(--line);color:var(--ink-2)}
+.principle{padding:.65rem .8rem;border-radius:10px;background:var(--surface-2);border:1px solid var(--line);font-size:.76rem}
+.principle+.principle{margin-top:.5rem}
+.principle strong{display:block;margin-bottom:.15rem;color:var(--ink)}
+.principle p{color:var(--mute)}
+
+/* Footer */
+.site-footer{border-top:1px solid var(--line);padding:1.75rem 0;background:var(--surface)}
+.footer-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;font-size:.78rem;color:var(--mute)}
+.socials{display:flex;gap:.5rem}
+.socials a{
+  width:36px;height:36px;border-radius:50%;border:1px solid var(--line);
+  display:grid;place-items:center;color:var(--ink-2);transition:border-color .2s,color .2s;
+}
+.socials a:hover{border-color:var(--line-strong);color:var(--ink)}
+
+/* Modal & Toast */
+.modal{
+  position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.88);
+  display:none;align-items:center;justify-content:center;padding:1.5rem;
+}
+.modal.open{display:flex}
+.modal img{max-width:min(92vw,960px);max-height:88vh;object-fit:contain;border-radius:12px;background:#fff}
+.modal-close{
+  position:absolute;top:1.25rem;left:1.25rem;width:42px;height:42px;border-radius:50%;
+  background:rgba(255,255,255,.14);color:#fff;display:grid;place-items:center;font-size:1.25rem;
+}
+.toast{
+  position:fixed;bottom:1.25rem;left:50%;transform:translateX(-50%) translateY(20px);
+  background:var(--ink);color:var(--bg);padding:.5rem 1rem;border-radius:999px;
+  font-size:.78rem;font-weight:600;opacity:0;pointer-events:none;transition:all .25s;z-index:70;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* Responsive */
+@media(max-width:1024px){
+  .projects-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .projects-grid.is-gallery{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .resume-layout{grid-template-columns:1fr}
+}
+@media(max-width:768px){
+  .nav,.header-cta{display:none}
+  .menu-btn{display:grid}
+  .hero-grid{grid-template-columns:1fr;gap:1.25rem}
+  .hero-meta{align-items:flex-start;text-align:right}
+  .projects-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem}
+  .projects-grid.is-gallery{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .about-box,.resume-head,.case-grid,.awards-grid{grid-template-columns:1fr}
+  .about-photo,.resume-photo{width:120px;height:120px}
+  .typo-specs{grid-template-columns:1fr}
+}
+@media(max-width:480px){
+  .projects-grid{grid-template-columns:1fr 1fr}
+  .projects-grid.is-gallery{grid-template-columns:1fr 1fr}
+}
+@media print{
+  .site-header,.site-footer,.no-print,.job-toggle{display:none!important}
+  .job-extra[hidden]{display:block!important}
+  body{background:#fff!important;color:#000!important}
+  .r-card,.resume-head{border:1px solid #ddd!important;box-shadow:none!important;break-inside:avoid}
+}
 </style>
 </head>
-<body class="min-h-screen flex flex-col justify-between">
+<body>
 
-    <header class="sticky top-0 z-50 glass-nav transition-all duration-300">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-            <a href="#" onclick="showHomePage(event)" class="flex items-center gap-3 group">
-                <div class="w-10 h-10 rounded-xl bg-white flex items-center justify-center text-black font-bold text-xl shadow-lg shadow-brand-500/30 group-hover:rotate-12 transition-transform duration-300">
-                    ف
-                </div>
-                <div>
-                    <span class="font-bold text-lg tracking-tight block text-white">فاطمه احمدنژاد</span>
-                    <span class="text-xs text-slate-400 block">طراح و گرافیست</span>
-                </div>
-            </a>
+<header class="site-header">
+  <div class="wrap header-in">
+    <a href="#home" onclick="showHomePage(event)" class="brand">
+      <span class="brand-mark">ف</span>
+      <span>
+        <span class="brand-name">فاطمه احمدنژاد</span>
+        <span class="brand-sub">طراح گرافیک و هویت بصری</span>
+      </span>
+    </a>
 
-            <nav class="hidden md:flex items-center gap-6 text-sm font-medium">
-                <a href="#" onclick="showHomePage(event)" class="text-white hover:text-brand-400 transition-colors flex items-center gap-2 px-3 py-1.5 rounded-xl hover:bg-slate-800/50">
-                    <i class="fa-solid fa-border-all text-brand-400"></i> نمونه‌کارها
-                </a>
-                <a href="#about" onclick="showHomePage(event); scrollToSection('about')" class="text-slate-300 hover:text-brand-400 transition-colors flex items-center gap-2 px-3 py-1.5 rounded-xl hover:bg-slate-800/50">
-                    <i class="fa-solid fa-user text-brand-400"></i> درباره من
-                </a>
-                <a href="#" onclick="showResumePage(event)" class="text-slate-300 hover:text-brand-400 transition-colors flex items-center gap-2 px-3 py-1.5 rounded-xl hover:bg-slate-800/50">
-                    <i class="fa-solid fa-file-lines text-brand-400"></i> رزومه من
-                </a>
-                <a href="#contact" onclick="showHomePage(event); scrollToSection('contact')" class="text-slate-300 hover:text-brand-400 transition-colors flex items-center gap-2 px-3 py-1.5 rounded-xl hover:bg-slate-800/50">
-                    <i class="fa-solid fa-envelope text-brand-400"></i> تماس با من
-                </a>
-            </nav>
+    <nav class="nav" aria-label="منوی اصلی">
+      <a href="#home" onclick="showHomePage(event)" class="nav-link is-active" data-nav="home">نمونه‌کارها</a>
+      <a href="#about" onclick="goSection(event,'about')" class="nav-link">درباره من</a>
+      <a href="#resume" onclick="showResumePage(event)" class="nav-link" data-nav="resume">رزومه</a>
+      <a href="#contact" onclick="goSection(event,'contact')" class="nav-link">تماس</a>
+    </nav>
 
-            <div class="flex items-center gap-3">
-                <a href="#contact" onclick="showHomePage(event); scrollToSection('contact')" class="btn px-5 py-2.5 rounded-xl bg-gradient-to-r from-brand-600 to-indigo-600 hover:from-brand-500 hover:to-indigo-500 text-white font-medium text-sm shadow-lg shadow-brand-600/25 transition-all duration-300 hover:shadow-brand-600/40 hover:-translate-y-0.5">
-                    سفارش پروژه
-                </a>
-            </div>
-        </div>
-    </header>
+    <div class="header-actions">
+      <button type="button" class="icon-btn" id="theme-toggle" onclick="toggleTheme()" aria-label="تغییر تم روشن و تاریک" title="تغییر تم">
+        <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </button>
+      <a href="#contact" onclick="goSection(event,'contact')" class="btn btn-primary header-cta">سفارش پروژه</a>
+      <button type="button" class="icon-btn menu-btn" id="menu-btn" onclick="toggleMobileMenu()" aria-label="منو">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
 
-    <main class="flex-grow">
-        
-        <!-- صفحه اصلی (نمونه‌کارها) -->
-        <div id="home-page" class="page-view page-active">
-            
-            <div class="sec-light band">
-<section class="hero" id="hero">
-                <div class="hero-in">
-                    <h1><span>خلق خلاقانه</span> <span>هویت بصری و دیزاین</span></h1>
-                    <p>طراحی تخصصی هویت بصری، لوگو، نشریات، پوستر، اینفوگرافیک و بسته‌بندی تبلیغاتی با ساختار هوشمندانه و زیبایی‌شناسی مدرن.</p>
-                </div>
-            </section>
-
-            <section id="gallery" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-3 pb-6 scroll-mt-20">
-                <div>
-                    <div class="flex flex-wrap justify-center gap-2 sm:gap-3 max-w-4xl mx-auto mb-7">
-                        <button onclick="filterMainGroup('all')" class="group-btn chip is-on" data-group="all">همه پروژه‌ها</button>
-                        <button onclick="filterMainGroup('branding_group')" class="group-btn chip" data-group="branding_group">هویت بصری و برندینگ</button>
-                        <button onclick="filterMainGroup('poster_group')" class="group-btn chip" data-group="poster_group">پوستر و تبلیغات</button>
-                        <button onclick="filterMainGroup('magazine_group')" class="group-btn chip" data-group="magazine_group">مجله و نشریات</button>
-                        <button onclick="filterMainGroup('infographic_group')" class="group-btn chip" data-group="infographic_group">اینفوگرافیک</button>
-                    </div>
-                    <div class="flex flex-wrap items-center justify-between gap-4 ctl-row">
-                        <div class="flex flex-wrap items-center gap-4">
-                            <div class="flex items-center gap-2">
-                                <label for="category-select" class="text-xs text-slate-400 font-medium">دسته‌بندی دقیق:</label>
-                                <div class="relative">
-                                    <select id="category-select" onchange="changeSpecificCategory(this.value)" class="sel">
-                                        <option value="all" selected>همه دسته‌بندی‌ها</option>
-                                        <option value="لوگو">لوگو</option>
-                                        <option value="هویت بصری">هویت بصری</option>
-                                        <option value="کارت بیزینس">کارت بیزینس</option>
-                                        <option value="سربرگ">سربرگ</option>
-                                        <option value="بروشور">بروشور</option>
-                                        <option value="پوستر">پوستر</option>
-                                        <option value="بنر">بنر</option>
-                                        <option value="مجله">مجله</option>
-                                        <option value="نشریه">نشریه</option>
-                                        <option value="اینفوگرافیک">اینفوگرافیک</option>
-                                        <option value="رودمپ">رودمپ</option>
-                                      <option value="رابط کاربری">رابط کاربری</option>
-                                    </select>
-                                    <i class="fa-solid fa-chevron-down absolute left-3 top-1/2 -translate-y-1/2 text-[9px] text-slate-400 pointer-events-none"></i>
-                                </div>
-                            </div>
-                            <div class="flex items-center gap-2">
-                                <label for="sort-order" class="text-xs text-slate-400 font-medium">مرتب‌سازی بر اساس:</label>
-                                <div class="relative">
-                                    <select id="sort-order" onchange="changeSortOrder(this.value)" class="sel">
-                                        <option value="featured" selected>منتخب</option>
-                                        <option value="newest">جدیدترین</option>
-                                        <option value="oldest">قدیمی‌ترین</option>
-                                    </select>
-                                    <i class="fa-solid fa-chevron-down absolute left-3 top-1/2 -translate-y-1/2 text-[9px] text-slate-400 pointer-events-none"></i>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="seg">
-                            <button id="view-mode-projects" onclick="setViewMode('projects')" class="chip is-on"><i class="fa-solid fa-border-all ml-1.5"></i> پروژه‌ها</button>
-                            <button id="view-mode-gallery" onclick="setViewMode('gallery')" class="chip"><i class="fa-solid fa-images ml-1.5"></i> گالری</button>
-                        </div>
-                    </div>
-                </div>
-
-            </section>
-
-            <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
-                <div id="projects-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"></div>
-            </section>
+<div id="mobile-drawer" class="mobile-drawer">
+  <a href="#home" onclick="showHomePage(event);toggleMobileMenu(false)">نمونه‌کارها</a>
+  <a href="#about" onclick="goSection(event,'about');toggleMobileMenu(false)">درباره من</a>
+  <a href="#resume" onclick="showResumePage(event);toggleMobileMenu(false)">رزومه کامل</a>
+  <a href="#contact" onclick="goSection(event,'contact');toggleMobileMenu(false)">تماس و سفارش پروژه</a>
 </div>
 
-            <section id="slider" class="pt-16 pb-24 overflow-hidden sec-dark band"><div id="home-slider"></div></section>
-
-            <!-- درباره من در صفحه اصلی -->
-            <section id="about" class="py-20 sec-light band">
-                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div class="glass-card rounded-3xl p-8 md:p-12 relative overflow-hidden">
-                        <div class="flex flex-col md:flex-row items-center md:items-start gap-8 lg:gap-12">
-                            <div class="relative shrink-0">
-                                <img src="image/scan0001.jpg" alt="فاطمه احمدنژاد" class="relative rounded-2xl w-36 h-36 sm:w-44 sm:h-44 object-cover shadow-2xl border-2 border-slate-700">
-                            </div>
-
-                            <div class="flex-grow text-center md:text-right">
-                                <span class="text-brand-400 font-bold text-xs sm:text-sm tracking-widest uppercase mb-1 block">درباره من</span>
-                                <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-3">فاطمه احمدنژاد؛ طراح و گرافیست حرفه‌ای</h2>
-                                <p class="text-slate-300 leading-relaxed mb-6 text-sm sm:text-base max-w-3xl">
-                                    طراح گرافیک دیجیتال با بیش از ۵ سال سابقه فعالیت حرفه‌ای در طراحی و تولید محتوای بصری؛ همکاری با مجموعه‌های آموزشی، فرهنگی و انجمن‌های علمی و اجرای پروژه‌های گرافیکی به‌صورت مستقل و تیمی، با تمرکز بر هویت بصری، صفحه‌آرایی نشریات، محتوای تبلیغاتی و تدوین ویدئو.
-                                </p>
-                                
-                                <div class="flex flex-wrap items-center justify-center md:justify-start gap-4 mb-8">
-                                    <button onclick="showResumePage(event)" class="btn px-6 py-3 rounded-2xl bg-gradient-to-r from-brand-600 via-indigo-600 to-purple-600 hover:from-brand-500 hover:to-purple-500 text-white font-bold text-sm shadow-xl shadow-brand-600/30 transition-all duration-300 hover:scale-105 flex items-center gap-3 group border border-indigo-400/30">
-                                        <i class="fa-solid fa-file-lines text-lg group-hover:rotate-12 transition-transform"></i>
-                                        <span>مشاهده رزومه کامل</span>
-                                        <i class="fa-solid fa-arrow-left text-xs transition-transform group-hover:-translate-x-1"></i>
-                                    </button>
-
-                                    <a href="#contact" onclick="scrollToSection('contact')" class="btn px-6 py-3 rounded-2xl bg-dark-900/80 hover:bg-slate-800 text-slate-200 border border-slate-700 font-semibold text-sm transition-all flex items-center gap-2">
-                                        <i class="fa-regular fa-envelope text-brand-400"></i>
-                                        ارتباط با من
-                                    </a>
-                                </div>
-
-                                <div class="grid grid-cols-3 gap-4 border-t border-slate-700/60 pt-6 max-w-lg">
-                                    <div class="bg-dark-900/40 p-3 rounded-xl border border-slate-800">
-                                        <span class="block text-xl font-black text-brand-400">+۵ سال</span>
-                                        <span class="text-xs text-slate-400">سابقه حرفه‌ای</span>
-                                    </div>
-                                    <div class="bg-dark-900/40 p-3 rounded-xl border border-slate-800">
-                                        <span class="block text-xl font-black text-brand-400">۱۱</span>
-                                        <span class="text-xs text-slate-400">سابقه همکاری و تدریس</span>
-                                    </div>
-                                    <div class="bg-dark-900/40 p-3 rounded-xl border border-slate-800">
-                                        <span class="block text-xl font-black text-brand-400">+۲۵۰ پروژه</span>
-                                        <span class="text-xs text-slate-400">انجام شده موفق</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <section id="contact" class="py-20 sec-dark band">
-                <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-                    <h2 class="text-3xl font-bold text-white mb-4">آیا پروژه‌ای در ذهن دارید؟</h2>
-                    <p class="text-slate-400 mb-8">بیایید درباره ایده شما صحبت کنیم و آن را به یک اثر بصری متمایز و ماندگار تبدیل کنیم.</p>
-                    <a href="mailto:fatemehahmadnezhad.sh@gmail.com" class="btn inline-flex items-center gap-3 px-8 py-4 rounded-2xl bg-brand-600 hover:bg-brand-500 text-white font-bold text-lg shadow-xl shadow-brand-600/30 transition-all hover:scale-105">
-                        <i class="fa-regular fa-envelope"></i>
-                        ارسال پیام مستقیم
-                    </a>
-                </div>
-            </section>
-
+<main>
+  <!-- صفحه اصلی -->
+  <section id="home-page" class="page-view is-active">
+    <div class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="eyebrow"><span class="dot"></span> آماده همکاری و پروژه‌های طراحی</span>
+          <h1>خلق خلاقانه <em>هویت بصری</em> و دیزاین</h1>
+          <p class="hero-desc">طراحی تخصصی هویت بصری، لوگو، نشریات، پوستر، اینفوگرافیک و اقلام تبلیغاتی با ساختار هوشمندانه و زیبایی‌شناسی مدرن.</p>
         </div>
-
-        <!-- صفحه جزئیات پروژه -->
-        <div id="project-detail-page" class="page-view page-hidden sec-light band">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
-                
-                <div class="mb-3">
-                    <button onclick="showHomePage(event)" class="btn inline-flex items-center gap-2 px-4 py-2 rounded-xl glass-card text-slate-300 hover:text-white hover:border-brand-500/50 transition-all text-sm font-medium group">
-                        <i class="fa-solid fa-arrow-right transition-transform group-hover:translate-x-1"></i>
-                        بازگشت به لیست پروژه‌ها
-                    </button>
-                </div>
-
-                <div class="glass-card rounded-3xl p-4 sm:p-5 mb-5">
-                    <div class="flex flex-wrap items-center gap-x-4 gap-y-2 mb-3">
-                        <span id="detail-category" class="px-3 py-1 rounded-full bg-brand-500/20 text-brand-400 border border-brand-500/30 text-xs font-semibold">دسته بندی</span>
-                        <h1 id="detail-title" class="text-xl sm:text-2xl font-bold text-white leading-snug">عنوان پروژه</h1>
-                    </div>
-                    <div class="info-row">
-                        <div class="info-cell"><span class="info-l"><i class="fa-solid fa-building"></i>مشتری</span><span id="detail-client" class="info-v">---</span></div>
-                        <div class="info-cell"><span class="info-l"><i class="fa-solid fa-paint-brush"></i>نقش مجری</span><span id="detail-role" class="info-v">---</span></div>
-                        <div class="info-cell"><span class="info-l"><i class="fa-solid fa-calendar-days"></i>تاریخ</span><span id="detail-date" class="info-v">---</span></div>
-                        <div class="info-cell"><span class="info-l"><i class="fa-solid fa-pen-ruler"></i>ابزارها</span><span id="detail-tools" class="info-v">---</span></div>
-                        <div class="info-cell wide"><span class="info-l"><i class="fa-solid fa-wand-magic-sparkles"></i>سبک / الهام</span><span id="detail-style" class="info-v">---</span></div>
-                        <div class="info-cell"><span class="info-l"><i class="fa-solid fa-palette"></i>پالت رنگی</span><div id="detail-palette" class="flex flex-wrap items-center gap-1.5"></div></div>
-                        <div class="info-cell act">
-                            <a href="#section-gallery" class="btn px-3 py-1.5 rounded-xl text-xs font-semibold">گالری</a>
-                            <a href="#section-approach" class="btn px-3 py-1.5 rounded-xl text-xs font-semibold">رویکرد</a>
-                            <a href="#section-typography" class="btn px-3 py-1.5 rounded-xl text-xs font-semibold">تایپوگرافی</a>
-                        </div>
-                    </div>
-                    <h3 class="text-xs text-slate-400 mt-3 mb-1">خلاصه پروژه</h3>
-                    <p id="detail-description" class="text-slate-300 leading-relaxed text-sm">توضیحات کوتاه پروژه...</p>
-                </div>
-                <div id="section-gallery" class="mb-5 scroll-mt-28">
-                    <h2 class="text-base font-bold text-white flex items-center gap-2 mb-3"><i class="fa-solid fa-images text-brand-500"></i> گالری تصاویر و ماکاپ‌های طرح</h2>
-                    <div id="detail-stage"></div>
-                </div>
-
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start mb-5">
-<div id="section-approach" class="glass-card rounded-3xl p-4 sm:p-5 scroll-mt-28">
-                    <div class="flex items-center gap-3 mb-3">
-                        <div class="w-8 h-8 rounded-lg bg-brand-500/10 text-brand-400 flex items-center justify-center">
-                            <i class="fa-solid fa-lightbulb text-xl"></i>
-                        </div>
-                        <h2 class="text-lg font-bold text-white">رویکرد دیزاین و اجرای پروژه</h2>
-                    </div>
-                    <div id="detail-design-approach" class="prose prose-invert max-w-none text-slate-300 leading-relaxed text-sm sm:text-base space-y-2">
-                    </div>
-                    <div id="detail-approach-image-container" class="mt-3 hidden">
-                        <img id="detail-approach-image" src="" alt="تصویر رویکرد دیزاین" class="w-full max-w-full sm:max-w-xs h-auto rounded-2xl border border-slate-700/80 cursor-pointer shadow-lg hover:opacity-90 transition-opacity" onclick="openModal(this.src)">
-                    </div>
-                </div>
-
-                <div id="section-typography" class="glass-card rounded-3xl p-4 sm:p-5 scroll-mt-28">
-                    <div class="flex items-center gap-3 mb-3">
-                        <div class="w-8 h-8 rounded-lg bg-brand-500/10 text-brand-400 flex items-center justify-center">
-                            <i class="fa-solid fa-font text-xl"></i>
-                        </div>
-                        <h2 class="text-lg font-bold text-white">تایپوگرافی و فونت‌ها</h2>
-                    </div>
-
-                    <div class="space-y-3">
-                        <!-- سطر اول: مشخصات فونت -->
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 bg-dark-900/50 p-3 rounded-xl border border-slate-800">
-                            <div class="flex items-center gap-3">
-                                <div class="w-8 h-8 rounded-lg bg-brand-500/10 text-brand-400 flex items-center justify-center shrink-0">
-                                    <i class="fa-solid fa-font text-lg"></i>
-                                </div>
-                                <div>
-                                    <span class="block text-xs text-slate-400 mb-0.5">فونت</span>
-                                    <span id="detail-typo-font" class="text-sm font-bold text-slate-200">---</span>
-                                </div>
-                            </div>
-
-                            <div class="flex items-center gap-3">
-                                <div class="w-8 h-8 rounded-lg bg-brand-500/10 text-brand-400 flex items-center justify-center shrink-0">
-                                    <i class="fa-solid fa-bold text-lg"></i>
-                                </div>
-                                <div>
-                                    <span class="block text-xs text-slate-400 mb-0.5">وزن فونت</span>
-                                    <span id="detail-typo-weight" class="text-sm font-bold text-slate-200">---</span>
-                                </div>
-                            </div>
-
-                            <div class="flex items-center gap-3">
-                                <div class="w-8 h-8 rounded-lg bg-brand-500/10 text-brand-400 flex items-center justify-center shrink-0">
-                                    <i class="fa-solid fa-text-height text-lg"></i>
-                                </div>
-                                <div>
-                                    <span class="block text-xs text-slate-400 mb-0.5">سایز فونت</span>
-                                    <span id="detail-typo-size" class="text-sm font-bold text-slate-200">---</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- سطر دوم: نمونه فونت (عکس کوچک) -->
-                        <div id="detail-typo-sample-container" class="bg-dark-900/50 p-3 rounded-xl border border-slate-800 hidden">
-                            <span class="block text-xs text-slate-400 mb-3 font-medium flex items-center gap-2">
-                                <i class="fa-solid fa-image text-brand-400"></i> نمونه فونت
-                            </span>
-                            <img id="detail-typo-sample-image" src="" alt="نمونه فونت" class="w-full max-w-full sm:max-w-xs h-auto rounded-xl border border-slate-700/80 cursor-pointer shadow hover:opacity-90 transition-opacity" onclick="openModal(this.src)">
-                        </div>
-
-                        <!-- سطر سوم: توضیحات و عکس اختیاری -->
-                        <div class="bg-dark-900/50 p-3 rounded-xl border border-slate-800 space-y-2">
-                            <div class="flex items-center gap-2">
-                                <i class="fa-solid fa-align-right text-brand-400"></i>
-                                <span class="text-xs text-slate-400 font-medium">توضیحات تایپوگرافی</span>
-                            </div>
-                            <div id="detail-typography" class="text-slate-300 leading-relaxed text-sm sm:text-base space-y-2">
-                            </div>
-                            <div id="detail-typo-desc-img-container" class="pt-2 hidden">
-                                <img id="detail-typo-desc-image" src="" alt="تصویر توضیحات تایپوگرافی" class="w-full max-w-full sm:max-w-xs h-auto rounded-xl border border-slate-700/80 cursor-pointer shadow hover:opacity-90 transition-opacity" onclick="openModal(this.src)">
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                </div>
-<div class="border-t border-slate-800 pt-4 flex items-center justify-between">
-                    <button id="prev-project-btn" onclick="navigateProject(-1)" class="btn flex items-center gap-3 glass-card px-5 py-3 rounded-2xl hover:border-brand-500/50 transition-all group">
-                        <i class="fa-solid fa-chevron-right text-slate-400 group-hover:text-brand-500"></i>
-                        <div class="text-right">
-                            <span class="block text-xs text-slate-500">پروژه قبلی</span>
-                            <span id="prev-project-title" class="text-sm font-bold text-slate-300 group-hover:text-white">---</span>
-                        </div>
-                    </button>
-
-                    <button id="next-project-btn" onclick="navigateProject(1)" class="btn flex items-center gap-3 glass-card px-5 py-3 rounded-2xl hover:border-brand-500/50 transition-all group">
-                        <div class="text-left">
-                            <span class="block text-xs text-slate-500">پروژه بعدی</span>
-                            <span id="next-project-title" class="text-sm font-bold text-slate-300 group-hover:text-white">---</span>
-                        </div>
-                        <i class="fa-solid fa-chevron-left text-slate-400 group-hover:text-brand-500"></i>
-                    </button>
-                </div>
-
-            </div>
+        <div class="hero-meta">
+          <div class="hero-stats">
+            <div class="stat"><strong>+۵ سال</strong><span>سابقه حرفه‌ای</span></div>
+            <div class="stat"><strong>+۲۵۰</strong><span>پروژه موفق</span></div>
+            <div class="stat"><strong>۱۱</strong><span>همکاری و تدریس</span></div>
+          </div>
+          <button type="button" onclick="showResumePage(event)" class="btn btn-sm">مشاهده رزومه کامل ←</button>
         </div>
-
-        <!-- صفحه کامل رزومه (Resume Page) -->
-        <div id="resume-page" class="page-view page-hidden sec-dark band">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-                
-                <div class="mb-8 flex items-center justify-between no-print">
-                    <button onclick="showHomePage(event)" class="btn inline-flex items-center gap-2 px-4 py-2.5 rounded-xl glass-card text-slate-300 hover:text-white hover:border-brand-500/50 transition-all text-sm font-medium group">
-                        <i class="fa-solid fa-arrow-right transition-transform group-hover:translate-x-1"></i>
-                        بازگشت به نمونه‌کارها
-                    </button>
-                    
-                    <button onclick="window.print()" class="btn px-4 py-2.5 rounded-xl bg-gradient-to-r from-brand-600 to-indigo-600 hover:from-brand-500 hover:to-indigo-500 text-white border border-brand-500/30 transition-all text-xs font-semibold flex items-center gap-2 shadow-lg shadow-brand-600/30">
-                        <i class="fa-solid fa-print"></i>
-                        چاپ / دانلود PDF رزومه
-                    </button>
-                </div>
-
-                <!-- هدر رزومه -->
-                <div class="glass-card rounded-3xl p-6 sm:p-10 mb-8 relative overflow-hidden border border-slate-700/60">
-                    <div class="flex flex-col lg:flex-row items-center lg:items-start gap-8 relative z-10">
-                        <div class="relative shrink-0">
-                            <div class="w-36 h-36 sm:w-44 sm:h-44 rounded-2xl p-1 bg-gradient-to-tr from-brand-500 via-purple-500 to-indigo-400 shadow-2xl">
-                                <img src="image/scan0001.jpg" alt="فاطمه احمدنژاد" class="w-full h-full object-cover rounded-xl">
-                            </div>
-                            <span class="absolute -bottom-2 -right-2 bg-emerald-500 text-slate-900 font-bold text-[10px] px-3 py-1 rounded-full border-2 border-dark-900 shadow">
-                                آماده پذیرش پروژه
-                            </span>
-                        </div>
-
-                        <div class="flex-grow text-center lg:text-right">
-                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
-                                <div>
-                                    <h1 class="text-3xl sm:text-4xl font-black text-white mb-2">فاطمه احمدنژاد</h1>
-                                    <p class="text-brand-400 font-semibold text-lg flex items-center justify-center lg:justify-start gap-2">
-                                        <i class="fa-solid fa-palette text-sm"></i>
-                                        گرافیست، تدوینگر و صفحه‌آرا / طراح هویت بصری
-                                    </p>
-                                </div>
-                            </div>
-
-                            <!-- بخش درباره من اصلاح‌شده -->
-                            <div class="bg-dark-900/60 p-4 rounded-2xl border border-slate-800/80 mb-6">
-                                <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-4">
-                                    طراح گرافیک دیجیتال با بیش از ۵ سال سابقه فعالیت حرفه‌ای در زمینه طراحی و تولید محتوای بصری، همکاری با مجموعه‌های آموزشی، فرهنگی و انجمن‌های علمی و اجرای پروژه‌های گرافیکی به‌صورت مستقل و تیمی. دارای تجربه در طراحی هویت بصری، محتوای تبلیغاتی و شبکه‌های اجتماعی، نشریات و اقلام گرافیکی متنوع، با تمرکز بر ترکیب خلاقیت، زیبایی‌شناسی و انتقال مؤثر پیام. مسلط به نرم‌افزارهای تخصصی طراحی گرافیک، با تجربه در مدیریت و اجرای پروژه‌ها از مرحله ایده‌پردازی تا تحویل نهایی و توانایی تطبیق سبک طراحی با نیاز و هویت هر مجموعه. در کنار فعالیت حرفه‌ای در حوزه گرافیک، دانشجوی کارشناسی ارشد مهندسی کامپیوتر (گرایش نرم‌افزار) در دانشگاه اصفهان هستم و از تلفیق نگاه خلاقانه و دانش فنی برای ارائه راهکارهای بصری کاربردی و اثربخش بهره می‌برم.
-                                </p>
-                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-3 border-t border-slate-800">
-                                    <div class="text-center bg-dark-800/60 p-2.5 rounded-xl border border-slate-700/50">
-                                        <span class="block text-brand-400 font-bold text-base">+۵ سال</span>
-                                        <span class="text-[11px] text-slate-400">سابقه حرفه‌ای</span>
-                                    </div>
-                                    <div class="text-center bg-dark-800/60 p-2.5 rounded-xl border border-slate-700/50">
-                                        <span class="block text-brand-400 font-bold text-base">۱۱ سابقه</span>
-                                        <span class="text-[11px] text-slate-400">همکاری، فریلنس و تدریس</span>
-                                    </div>
-                                    <div class="text-center bg-dark-800/60 p-2.5 rounded-xl border border-slate-700/50">
-                                        <span class="block text-brand-400 font-bold text-base">+۲۵۰ پروژه</span>
-                                        <span class="text-[11px] text-slate-400">انجام شده موفق</span>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="flex flex-wrap lg:flex-nowrap items-stretch justify-center lg:justify-start gap-2 text-xs">
-                                <a href="tel:09337213591" class="btn flex items-center gap-2 text-slate-300 bg-dark-900/50 px-3 py-2.5 rounded-xl border border-slate-800 hover:border-brand-500 transition-colors whitespace-nowrap min-w-0">
-                                    <i class="fa-solid fa-phone text-brand-400"></i>
-                                    <span dir="ltr">0933 721 3591</span>
-                                </a>
-                                <a href="mailto:fatemehahmadnezhad.sh@gmail.com" class="btn flex items-center gap-2 text-slate-300 bg-dark-900/50 px-3 py-2.5 rounded-xl border border-slate-800 hover:border-brand-500 transition-colors whitespace-nowrap min-w-0">
-                                    <i class="fa-solid fa-envelope text-brand-400"></i>
-                                    <span class="truncate">fatemehahmadnezhad.sh@gmail.com</span>
-                                </a>
-                                <div class="flex items-center gap-2 text-slate-300 bg-dark-900/50 px-3 py-2.5 rounded-xl border border-slate-800 whitespace-nowrap">
-                                    <i class="fa-solid fa-location-dot text-brand-400"></i>
-                                    <span>اصفهان</span>
-                                </div>
-                                <a href="https://t.me/fash_81" target="_blank" class="btn flex items-center gap-2 text-slate-300 bg-dark-900/50 px-3 py-2.5 rounded-xl border border-slate-800 hover:border-brand-500 transition-colors whitespace-nowrap min-w-0">
-                                    <i class="fa-brands fa-telegram text-brand-400"></i>
-                                    <span dir="ltr">@fash_81</span>
-                                </a>
-                                <a href="https://www.linkedin.com/in/fatemeh-ahmadnezhad" target="_blank" class="btn flex items-center gap-2 text-slate-300 bg-dark-900/50 px-3 py-2.5 rounded-xl border border-slate-800 hover:border-brand-500 transition-colors whitespace-nowrap min-w-0">
-                                    <i class="fa-brands fa-linkedin text-brand-400"></i>
-                                    <span class="truncate" dir="ltr">in/fatemeh-ahmadnezhad</span>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- بدنه رزومه (دو ستون) -->
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-                    
-                    <!-- ستون اصلی (راست) -->
-                    <div class="lg:col-span-8 space-y-8">
-                        
-                        <!-- بخش سوابق شغلی -->
-                        <div class="glass-card rounded-3xl p-6 sm:p-8">
-                            <h2 class="text-xl font-bold text-white mb-6 flex items-center gap-3 border-b border-slate-700/60 pb-3">
-                                <i class="fa-solid fa-briefcase text-brand-400"></i>
-                                سوابق شغلی و تجربیات حرفه‌ای
-                            </h2>
-
-                            <div class="space-y-8 relative before:absolute before:inset-0 before:right-3.5 before:w-0.5 before:bg-slate-700/60">
-
-                                <div class="relative pr-8">
-                                    <div class="absolute right-0 top-1.5 w-7 h-7 rounded-full bg-brand-600 border-4 border-dark-900 flex items-center justify-center text-white text-xs">
-                                        <i class="fa-solid fa-laptop-code text-[10px]"></i>
-                                    </div>
-                                    <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
-                                        <h3 class="text-base font-bold text-white">گرافیست و تدوینگر (فریلنسر)</h3>
-                                        <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-brand-500/20 text-brand-300 border border-brand-500/30">شهریور ۱۴۰۰ تا کنون · ۵ سال و ۲ ماه</span>
-                                    </div>
-                                    <p class="text-xs text-brand-400 font-medium mb-1">فریلنسر</p>
-                                    <p class="text-[11px] text-slate-500 mb-2"><i class="fa-solid fa-location-dot ml-1"></i>کرج</p>
-                                    <div class="job-more"><ul class="job-list"><li>ارائه خدمات تخصصی طراحی گرافیک و تولید محتوای بصری به مشتریان و کسب‌وکارهای مختلف.</li><li>طراحی هویت بصری، لوگو، پوستر، بنر، بروشور، کاتالوگ و محتوای تبلیغاتی و دیجیتال.</li></ul><div class="job-extra" hidden><ul class="job-list" style="margin-top:.4rem"><li>طراحی محتوای گرافیکی برای شبکه‌های اجتماعی، کمپین‌های تبلیغاتی و معرفی محصولات و خدمات.</li><li>تدوین و ویرایش ویدئوهای تبلیغاتی، معرفی، آموزشی و محتوای شبکه‌های اجتماعی.</li><li>دریافت و تحلیل نیازها و خواسته‌های کارفرما و تبدیل آن‌ها به راهکارهای خلاقانه و اثربخش بصری.</li><li>مدیریت مستقل پروژه‌ها از مرحله دریافت سفارش و ایده‌پردازی تا طراحی، اصلاحات و تحویل نهایی.</li><li>مدیریت زمان، اولویت‌بندی سفارش‌ها و تحویل پروژه‌ها مطابق با زمان‌بندی توافق‌شده.</li><li>تعامل مستقیم با کارفرمایان، دریافت بازخورد و اعمال اصلاحات با هدف افزایش کیفیت خروجی.</li><li>مدیریت هم‌زمان چندین پروژه و ارائه خروجی‌های متنوع با حفظ کیفیت و استانداردهای حرفه‌ای.</li><li>توسعه مستمر مهارت‌های فنی و خلاقانه و به‌کارگیری ابزارها و تکنیک‌های روز طراحی و تدوین.</li></ul></div><button type="button" class="job-toggle" onclick="toggleJob(this)" aria-expanded="false"><span>بیشتر</span></button></div>
-                                </div>
-
-                                <div class="relative pr-8">
-                                    <div class="absolute right-0 top-1.5 w-7 h-7 rounded-full bg-slate-700 border-4 border-dark-900 flex items-center justify-center text-white text-xs">
-                                        <i class="fa-solid fa-dna text-[10px]"></i>
-                                    </div>
-                                    <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
-                                        <h3 class="text-base font-bold text-white">طراح هویت بصری و لوگو | دوره بیست‌ونهم المپیاد علمی دانش‌آموزی زیست‌شناسی</h3>
-                                        <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700">مرداد ۱۴۰۵ تا شهریور ۱۴۰۵ · ۱ ماه</span>
-                                    </div>
-                                    <p class="text-xs text-brand-400 font-medium mb-1">کمیته المپیاد زیست‌شناسی باشگاه دانش‌پژوهان جوان</p>
-                                    <p class="text-[11px] text-slate-500 mb-2"><i class="fa-solid fa-location-dot ml-1"></i>تهران</p>
-                                    <div class="job-more"><ul class="job-list"><li>طراحی لوگوی اختصاصی دوره بیست‌ونهم المپیاد علمی دانش‌آموزی زیست‌شناسی با رویکرد هویت‌سازی بصری.</li><li>ایده‌پردازی و توسعه کانسپت گرافیکی متناسب با مفاهیم علمی، زیست‌شناسی و ماهیت رقابتی المپیاد.</li></ul><div class="job-extra" hidden><ul class="job-list" style="margin-top:.4rem"><li>طراحی نشانه‌ای متمایز، خلاقانه و کاربردی با در نظر گرفتن اصول فرم، رنگ، ترکیب‌بندی و خوانایی.</li><li>ایجاد هماهنگی میان عناصر بصری و هویت علمی و آموزشی رویداد.</li><li>آماده‌سازی خروجی نهایی لوگو برای استفاده در اقلام تبلیغاتی، اطلاع‌رسانی و رسانه‌های رسمی المپیاد.</li></ul></div><button type="button" class="job-toggle" onclick="toggleJob(this)" aria-expanded="false"><span>بیشتر</span></button></div>
-                                </div>
-
-                                <div class="relative pr-8">
-                                    <div class="absolute right-0 top-1.5 w-7 h-7 rounded-full bg-slate-700 border-4 border-dark-900 flex items-center justify-center text-white text-xs">
-                                        <i class="fa-solid fa-video text-[10px]"></i>
-                                    </div>
-                                    <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
-                                        <h3 class="text-base font-bold text-white">گرافیست و تدوینگر</h3>
-                                        <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700">بهمن ۱۴۰۴ تا شهریور ۱۴۰۵ · ۷ ماه</span>
-                                    </div>
-                                    <p class="text-xs text-brand-400 font-medium mb-1">کمیته فارغ‌التحصیلان باشگاه دانش‌پژوهان جوان (صدا، دوربین و باشگاه)</p>
-                                    <p class="text-[11px] text-slate-500 mb-2"><i class="fa-solid fa-location-dot ml-1"></i>تهران</p>
-                                    <div class="job-more"><ul class="job-list"><li>طراحی و تولید محتوای بصری و گرافیکی متناسب با هویت سازمانی و نیازهای ارتباطی باشگاه.</li><li>طراحی پوستر، بنر، بروشور، اینفوگرافیک و سایر اقلام تبلیغاتی و اطلاع‌رسانی برای رویدادها، مسابقات و برنامه‌های علمی و آموزشی.</li></ul><div class="job-extra" hidden><ul class="job-list" style="margin-top:.4rem"><li>تدوین و ویرایش ویدئوهای تبلیغاتی، معرفی، آموزشی و گزارش رویدادها با رعایت اصول روایت بصری و انتقال مؤثر پیام.</li><li>آماده‌سازی محتوای گرافیکی و ویدئویی برای انتشار در بسترهای دیجیتال و شبکه‌های اجتماعی.</li><li>مشارکت در توسعه و یکپارچه‌سازی هویت بصری پروژه‌ها و فعالیت‌های مجموعه.</li><li>تبدیل ایده‌ها و نیازهای محتوایی به خروجی‌های خلاقانه، کاربردی و متناسب با مخاطب هدف.</li><li>مدیریت هم‌زمان چند پروژه طراحی و تدوین، برنامه‌ریزی مراحل اجرا و تحویل به‌موقع سفارش‌ها.</li><li>همکاری با اعضای تیم اجرایی و محتوایی برای تولید آثار بصری هماهنگ با اهداف و استانداردهای مجموعه.</li><li>رعایت اصول ترکیب‌بندی، تایپوگرافی، رنگ‌شناسی و استانداردهای فنی در تولید و خروجی‌گیری آثار گرافیکی و ویدئویی.</li></ul></div><button type="button" class="job-toggle" onclick="toggleJob(this)" aria-expanded="false"><span>بیشتر</span></button></div>
-                                </div>
-
-                                <div class="relative pr-8">
-                                    <div class="absolute right-0 top-1.5 w-7 h-7 rounded-full bg-slate-700 border-4 border-dark-900 flex items-center justify-center text-white text-xs">
-                                        <i class="fa-solid fa-book-open text-[10px]"></i>
-                                    </div>
-                                    <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
-                                        <h3 class="text-base font-bold text-white">مدرس Adobe InDesign | دوره صفر تا مهارت</h3>
-                                        <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700">دی ۱۴۰۴</span>
-                                    </div>
-                                    <p class="text-xs text-brand-400 font-medium mb-1">انجمن علمی آمار دانشگاه قم</p>
-                                    <p class="text-[11px] text-slate-500 mb-2"><i class="fa-solid fa-location-dot ml-1"></i>قم</p>
-                                    <div class="job-more"><ul class="job-list"><li>آموزش مبانی صفحه‌آرایی و کار با نرم‌افزار Adobe InDesign از سطح مقدماتی.</li><li>آموزش ایجاد و مدیریت اسناد چندصفحه‌ای، تنظیم صفحات و حاشیه‌ها و ستون‌بندی.</li></ul><div class="job-extra" hidden><ul class="job-list" style="margin-top:.4rem"><li>آموزش اصول تایپوگرافی، قالب‌بندی متون، استایل‌های پاراگراف و کاراکتر.</li><li>آموزش جانمایی تصاویر، جداول و عناصر گرافیکی در صفحات.</li><li>آموزش آماده‌سازی و خروجی‌گیری استاندارد فایل‌ها برای چاپ و انتشار دیجیتال.</li><li>اجرای تمرین‌های عملی با هدف توانمندسازی فراگیران در صفحه‌آرایی نشریات و اسناد چندصفحه‌ای.</li></ul><p class="text-[11px] text-slate-500 mt-2"><i class="fa-regular fa-clock ml-1"></i>مدت دوره: ۶ ساعت</p></div><button type="button" class="job-toggle" onclick="toggleJob(this)" aria-expanded="false"><span>بیشتر</span></button></div>
-                                </div>
-
-                                <div class="relative pr-8">
-                                    <div class="absolute right-0 top-1.5 w-7 h-7 rounded-full bg-slate-700 border-4 border-dark-900 flex items-center justify-center text-white text-xs">
-                                        <i class="fa-solid fa-image text-[10px]"></i>
-                                    </div>
-                                    <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
-                                        <h3 class="text-base font-bold text-white">مدرس Adobe Photoshop | دوره صفر تا مهارت</h3>
-                                        <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700">آذر ۱۴۰۴</span>
-                                    </div>
-                                    <p class="text-xs text-brand-400 font-medium mb-1">انجمن علمی آمار دانشگاه قم</p>
-                                    <p class="text-[11px] text-slate-500 mb-2"><i class="fa-solid fa-location-dot ml-1"></i>قم</p>
-                                    <div class="job-more"><ul class="job-list"><li>آموزش مبانی و ابزارهای اصلی نرم‌افزار Adobe Photoshop از سطح مقدماتی.</li><li>آموزش ویرایش و اصلاح تصاویر، کار با لایه‌ها، ماسک‌ها و ابزارهای انتخاب.</li></ul><div class="job-extra" hidden><ul class="job-list" style="margin-top:.4rem"><li>آموزش تکنیک‌های ترکیب تصاویر، اصلاح رنگ و نور و آماده‌سازی فایل‌های گرافیکی.</li><li>ارائه تمرین‌های عملی با هدف تقویت مهارت کار با نرم‌افزار و اجرای پروژه‌های گرافیکی.</li><li>آشنایی فراگیران با قابلیت‌های کاربردی فتوشاپ در طراحی و تولید محتوای بصری.</li></ul><p class="text-[11px] text-slate-500 mt-2"><i class="fa-regular fa-clock ml-1"></i>مدت دوره: ۱۰ ساعت</p></div><button type="button" class="job-toggle" onclick="toggleJob(this)" aria-expanded="false"><span>بیشتر</span></button></div>
-                                </div>
-
-                                <div class="relative pr-8">
-                                    <div class="absolute right-0 top-1.5 w-7 h-7 rounded-full bg-slate-700 border-4 border-dark-900 flex items-center justify-center text-white text-xs">
-                                        <i class="fa-solid fa-layer-group text-[10px]"></i>
-                                    </div>
-                                    <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
-                                        <h3 class="text-base font-bold text-white">گرافیست و صفحه‌آرا</h3>
-                                        <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700">مهر ۱۴۰۱ تا تیر ۱۴۰۴ · ۲ سال و ۹ ماه</span>
-                                    </div>
-                                    <p class="text-xs text-brand-400 font-medium mb-1">انجمن علمی دانشجویی علوم کامپیوتر دانشگاه خوارزمی</p>
-                                    <p class="text-[11px] text-slate-500 mb-2"><i class="fa-solid fa-location-dot ml-1"></i>کرج</p>
-                                    <div class="job-more"><ul class="job-list"><li>طراحی و صفحه‌آرایی نشریه علمی و تخصصی «صفر و یک» با رعایت اصول حرفه‌ای نشر و استانداردهای بصری نشریات.</li><li>طراحی جلد، صفحات داخلی، تیترها، جداول، نمودارها و عناصر گرافیکی متناسب با محتوای علمی و تخصصی.</li></ul><div class="job-extra" hidden><ul class="job-list" style="margin-top:.4rem"><li>ایجاد انسجام و یکپارچگی بصری در شماره‌های مختلف نشریه و توسعه هویت بصری آن.</li><li>طراحی پوستر، بنر، اطلاعیه و محتوای تبلیغاتی برای رویدادها، کارگاه‌ها و فعالیت‌های انجمن علمی.</li><li>آماده‌سازی و ویرایش تصاویر و محتوای بصری برای انتشار در نشریه و رسانه‌های دیجیتال.</li><li>همکاری با تیم تحریریه در زمینه هماهنگی محتوای علمی با ساختار گرافیکی و صفحه‌آرایی.</li><li>نظارت بر کیفیت بصری، خوانایی، تایپوگرافی و چیدمان مطالب و آماده‌سازی خروجی نهایی برای انتشار دیجیتال و چاپ.</li><li>مشارکت در تولید و طراحی محتوای علمی دیجیتال و ارتقای کیفیت ارائه آثار نشریه.</li></ul><p class="job-wins-t">افتخارات و دستاوردها</p><ul class="job-list"><li>کسب عنوان شایسته تقدیر در چهاردهمین جشنواره بین‌المللی حرکت، بخش محتوای علمی دیجیتال (۱۴۰۳).</li><li>کسب عنوان شایسته تقدیر در چهاردهمین جشنواره بین‌المللی حرکت، بخش نشریه (۱۴۰۳).</li><li>انتخاب نشریه «صفر و یک» به‌عنوان نشریه برگزیده آثار برتر در سومین جشنواره سراسری نشریات دانشجویی «تیتر» (۱۴۰۳).</li></ul></div><button type="button" class="job-toggle" onclick="toggleJob(this)" aria-expanded="false"><span>بیشتر</span></button></div>
-                                </div>
-
-                                <div class="relative pr-8">
-                                    <div class="absolute right-0 top-1.5 w-7 h-7 rounded-full bg-slate-700 border-4 border-dark-900 flex items-center justify-center text-white text-xs">
-                                        <i class="fa-solid fa-newspaper text-[10px]"></i>
-                                    </div>
-                                    <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
-                                        <h3 class="text-base font-bold text-white">صفحه‌آرا</h3>
-                                        <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700">آبان ۱۴۰۳ تا بهمن ۱۴۰۳ · ۳ ماه</span>
-                                    </div>
-                                    <p class="text-xs text-brand-400 font-medium mb-1">انجمن علمی دانشجویی مهندسی صنایع دانشگاه خوارزمی — نشریه صفیر</p>
-                                    <p class="text-[11px] text-slate-500 mb-2"><i class="fa-solid fa-location-dot ml-1"></i>کرج</p>
-                                    <div class="job-more"><ul class="job-list"><li>طراحی گرافیکی و صفحه‌آرایی یک شماره از نشریه علمی دانشجویی «صفیر».</li><li>طراحی جلد و صفحات داخلی نشریه متناسب با موضوعات علمی و تخصصی حوزه مهندسی صنایع.</li></ul><div class="job-extra" hidden><ul class="job-list" style="margin-top:.4rem"><li>انتخاب و اجرای ساختار بصری، ترکیب‌بندی، تایپوگرافی و چیدمان مطالب با تأکید بر خوانایی و انسجام محتوایی.</li><li>آماده‌سازی و تنظیم تصاویر، نمودارها و عناصر گرافیکی متناسب با محتوای مقالات.</li><li>همکاری با انجمن علمی مهندسی صنایع در راستای آماده‌سازی و انتشار نشریه.</li><li>کنترل کیفیت بصری و فنی صفحات و آماده‌سازی فایل نهایی برای انتشار.</li></ul></div><button type="button" class="job-toggle" onclick="toggleJob(this)" aria-expanded="false"><span>بیشتر</span></button></div>
-                                </div>
-
-                                <div class="relative pr-8">
-                                    <div class="absolute right-0 top-1.5 w-7 h-7 rounded-full bg-slate-700 border-4 border-dark-900 flex items-center justify-center text-white text-xs">
-                                        <i class="fa-solid fa-chalkboard-user text-[10px]"></i>
-                                    </div>
-                                    <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
-                                        <h3 class="text-base font-bold text-white">مدرس نرم‌افزارهای گرافیکی | دوره صفر تا مهارت</h3>
-                                        <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700">آذر ۱۴۰۳</span>
-                                    </div>
-                                    <p class="text-xs text-brand-400 font-medium mb-1">انجمن علمی دانشجویی علوم کامپیوتر دانشگاه خوارزمی</p>
-                                    <p class="text-[11px] text-slate-500 mb-2"><i class="fa-solid fa-location-dot ml-1"></i>کرج</p>
-                                    <div class="job-more"><ul class="job-list"><li>آموزش مقدماتی تا کاربردی نرم‌افزارهای Adobe Illustrator ،Adobe Photoshop و Adobe InDesign.</li><li>آموزش اصول طراحی گرافیک، کار با ابزارها، پنل‌ها و قابلیت‌های اصلی نرم‌افزارها.</li></ul><div class="job-extra" hidden><ul class="job-list" style="margin-top:.4rem"><li>آموزش تکنیک‌های عملی و کاربردی و اجرای تمرین‌های متناسب با نیاز فراگیران.</li><li>انتقال مهارت‌های لازم برای طراحی محتوای گرافیکی، ویرایش تصاویر و صفحه‌آرایی.</li><li>هدایت فراگیران در مسیر یادگیری و اجرای پروژه‌های عملی.</li></ul><p class="text-[11px] text-slate-500 mt-2"><i class="fa-regular fa-clock ml-1"></i>مدت دوره: ۸ ساعت</p></div><button type="button" class="job-toggle" onclick="toggleJob(this)" aria-expanded="false"><span>بیشتر</span></button></div>
-                                </div>
-
-                                <div class="relative pr-8">
-                                    <div class="absolute right-0 top-1.5 w-7 h-7 rounded-full bg-slate-700 border-4 border-dark-900 flex items-center justify-center text-white text-xs">
-                                        <i class="fa-solid fa-bullhorn text-[10px]"></i>
-                                    </div>
-                                    <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
-                                        <h3 class="text-base font-bold text-white">طراح پوسترهای خبری</h3>
-                                        <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700">۱۴۰۳</span>
-                                    </div>
-                                    <p class="text-xs text-brand-400 font-medium mb-1">سایت دانشگاه خوارزمی</p>
-                                    <p class="text-xs text-slate-400 leading-relaxed mb-2">طراحی پوسترهای خبری برای انتشار در سایت دانشگاه خوارزمی.</p>
-                                </div>
-
-                                <div class="relative pr-8">
-                                    <div class="absolute right-0 top-1.5 w-7 h-7 rounded-full bg-slate-700 border-4 border-dark-900 flex items-center justify-center text-white text-xs">
-                                        <i class="fa-solid fa-graduation-cap text-[10px]"></i>
-                                    </div>
-                                    <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
-                                        <h3 class="text-base font-bold text-white">گرافیست و تدوینگر</h3>
-                                        <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700">تابستان ۱۴۰۲</span>
-                                    </div>
-                                    <p class="text-xs text-brand-400 font-medium mb-1">آکادمی آموزشی آس</p>
-                                </div>
-
-                                <div class="relative pr-8">
-                                    <div class="absolute right-0 top-1.5 w-7 h-7 rounded-full bg-slate-700 border-4 border-dark-900 flex items-center justify-center text-white text-xs">
-                                        <i class="fa-solid fa-school text-[10px]"></i>
-                                    </div>
-                                    <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
-                                        <h3 class="text-base font-bold text-white">گرافیست و تدوینگر</h3>
-                                        <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700">۱۴۰۰ تا ۱۴۰۲</span>
-                                    </div>
-                                    <p class="text-xs text-brand-400 font-medium mb-1">مدرسه استعدادهای درخشان فرزانگان ۴ کرج</p>
-                                </div>
-
-                            </div>
-                        </div>
-
-                        <!-- بخش تحصیلات -->
-                        <div class="glass-card rounded-3xl p-6 sm:p-8">
-                            <h2 class="text-xl font-bold text-white mb-6 flex items-center gap-3 border-b border-slate-700/60 pb-3">
-                                <i class="fa-solid fa-graduation-cap text-brand-400"></i>
-                                سوابق تحصیلی
-                            </h2>
-
-                            <div class="space-y-6">
-                                <div class="bg-dark-900/50 p-4 rounded-2xl border border-slate-800 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
-                                    <div>
-                                        <h3 class="text-base font-bold text-white mb-1">کارشناسی ارشد مهندسی کامپیوتر - نرم‌افزار</h3>
-                                        <p class="text-xs text-slate-400">اصفهان · دانشگاه اصفهان</p>
-                                    </div>
-                                    <span class="text-xs font-medium px-3 py-1 rounded-xl bg-slate-800 text-brand-300 border border-slate-700">در حال تحصیل · از ۱۴۰۵</span>
-                                </div>
-
-                                <div class="bg-dark-900/50 p-4 rounded-2xl border border-slate-800 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
-                                    <div>
-                                        <h3 class="text-base font-bold text-white mb-1">کارشناسی علوم کامپیوتر</h3>
-                                        <p class="text-xs text-slate-400">تهران · دانشگاه خوارزمی</p>
-                                    </div>
-                                    <span class="text-xs font-medium px-3 py-1 rounded-xl bg-slate-800 text-brand-300 border border-slate-700">۱۴۰۰ - ۱۴۰۴</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- بخش افتخارات و دستاوردها -->
-                        <div class="glass-card rounded-3xl p-4 sm:p-5">
-                            <h2 class="text-base font-bold text-white mb-3 flex items-center gap-2 border-b border-slate-700/60 pb-2">
-                                <i class="fa-solid fa-award text-brand-400"></i>
-                                افتخارات و دستاوردها
-                            </h2>
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                                <div class="bg-dark-900/50 px-3 py-2 rounded-xl border border-slate-800/80 flex items-center gap-2.5">
-                                    <i class="fa-solid fa-medal text-amber-400 text-sm shrink-0"></i>
-                                    <div class="min-w-0 flex-1"><h4 class="text-xs font-bold text-white leading-snug">مدال نقره جهانی</h4><p class="text-[11px] text-slate-400 leading-snug">المپیاد علوم زمین</p></div>
-                                    <span class="text-[11px] text-slate-500 shrink-0">۱۴۰۱</span>
-                                </div>
-                                <div class="bg-dark-900/50 px-3 py-2 rounded-xl border border-slate-800/80 flex items-center gap-2.5">
-                                    <i class="fa-solid fa-trophy text-amber-400 text-sm shrink-0"></i>
-                                    <div class="min-w-0 flex-1"><h4 class="text-xs font-bold text-white leading-snug">مدال طلای کشوری</h4><p class="text-[11px] text-slate-400 leading-snug">المپیاد علمی علوم زمین</p></div>
-                                    <span class="text-[11px] text-slate-500 shrink-0">۱۴۰۰</span>
-                                </div>
-                                <div class="bg-dark-900/50 px-3 py-2 rounded-xl border border-slate-800/80 flex items-center gap-2.5">
-                                    <i class="fa-solid fa-award text-amber-400 text-sm shrink-0"></i>
-                                    <div class="min-w-0 flex-1"><h4 class="text-xs font-bold text-white leading-snug">برگزیده طرح شهید وزوایی</h4><p class="text-[11px] text-slate-400 leading-snug">بنیاد ملی نخبگان</p></div>
-                                    <span class="text-[11px] text-slate-500 shrink-0">۱۴۰۳</span>
-                                </div>
-                                <div class="bg-dark-900/50 px-3 py-2 rounded-xl border border-slate-800/80 flex items-center gap-2.5">
-                                    <i class="fa-solid fa-star text-amber-400 text-sm shrink-0"></i>
-                                    <div class="min-w-0 flex-1"><h4 class="text-xs font-bold text-white leading-snug">شایسته تقدیر - چهاردهمین جشنواره دانشگاهی حرکت</h4><p class="text-[11px] text-slate-400 leading-snug">بخش محتوای علمی دیجیتال</p></div>
-                                    <span class="text-[11px] text-slate-500 shrink-0">۱۴۰۳</span>
-                                </div>
-                                <div class="bg-dark-900/50 px-3 py-2 rounded-xl border border-slate-800/80 flex items-center gap-2.5">
-                                    <i class="fa-solid fa-star text-amber-400 text-sm shrink-0"></i>
-                                    <div class="min-w-0 flex-1"><h4 class="text-xs font-bold text-white leading-snug">شایسته تقدیر - چهاردهمین جشنواره دانشگاهی حرکت</h4><p class="text-[11px] text-slate-400 leading-snug">بخش نشریه</p></div>
-                                    <span class="text-[11px] text-slate-500 shrink-0">۱۴۰۳</span>
-                                </div>
-                                <div class="bg-dark-900/50 px-3 py-2 rounded-xl border border-slate-800/80 flex items-center gap-2.5">
-                                    <i class="fa-solid fa-book text-amber-400 text-sm shrink-0"></i>
-                                    <div class="min-w-0 flex-1"><h4 class="text-xs font-bold text-white leading-snug">نشریه برگزیده آثار برتر</h4><p class="text-[11px] text-slate-400 leading-snug">سومین جشنواره سراسری نشریات دانشجویی «تیتر»</p></div>
-                                    <span class="text-[11px] text-slate-500 shrink-0">۱۴۰۳</span>
-                                </div>
-                                <div class="bg-dark-900/50 px-3 py-2 rounded-xl border border-slate-800/80 flex items-center gap-2.5">
-                                    <i class="fa-solid fa-palette text-amber-400 text-sm shrink-0"></i>
-                                    <div class="min-w-0 flex-1"><h4 class="text-xs font-bold text-white leading-snug">برگزیده مسابقات فرهنگی و هنری</h4><p class="text-[11px] text-slate-400 leading-snug">مرحله کشوری</p></div>
-                                    <span class="text-[11px] text-slate-500 shrink-0">۱۳۹۸</span>
-                                </div>
-                            </div>
-                        </div>
-
-                    </div>
-
-                    <!-- ستون کناری (چپ) -->
-                    <div class="lg:col-span-4 space-y-8">
-                        
-                        <!-- ابزارها و تکنولوژی‌ها (با گرادیانت و خطوط) -->
-                        <div class="glass-card rounded-3xl p-6 sm:p-8">
-                            <h2 class="text-lg font-bold text-white mb-6 flex items-center gap-2 border-b border-slate-700/60 pb-3">
-                                <i class="fa-solid fa-screwdriver-wrench text-brand-400"></i>
-                                ابزارها و نرم‌افزارها
-                            </h2>
-
-                            <div class="space-y-5">
-                                <div>
-                                    <div class="flex justify-between items-center text-xs font-semibold mb-1">
-                                        <span class="text-slate-200 flex items-center gap-1.5"><i class="fa-solid fa-vector-square text-brand-400"></i> Adobe Illustrator</span>
-                                        <span class="text-brand-400">پیشرفته</span>
-                                    </div>
-                                    <div class="w-full bg-dark-900 h-2.5 rounded-full overflow-hidden p-0.5 border border-slate-800">
-                                        <div class="bg-gradient-to-r from-brand-600 via-indigo-500 to-purple-500 h-full rounded-full" style="width: 90%"></div>
-                                    </div>
-                                </div>
-
-                                <div>
-                                    <div class="flex justify-between items-center text-xs font-semibold mb-1">
-                                        <span class="text-slate-200 flex items-center gap-1.5"><i class="fa-solid fa-image text-brand-400"></i> Adobe Photoshop</span>
-                                        <span class="text-brand-400">پیشرفته</span>
-                                    </div>
-                                    <div class="w-full bg-dark-900 h-2.5 rounded-full overflow-hidden p-0.5 border border-slate-800">
-                                        <div class="bg-gradient-to-r from-brand-600 via-indigo-500 to-purple-500 h-full rounded-full" style="width: 90%"></div>
-                                    </div>
-                                </div>
-
-                                <div>
-                                    <div class="flex justify-between items-center text-xs font-semibold mb-1">
-                                        <span class="text-slate-200 flex items-center gap-1.5"><i class="fa-solid fa-book-open text-brand-400"></i> Adobe InDesign</span>
-                                        <span class="text-brand-400">پیشرفته</span>
-                                    </div>
-                                    <div class="w-full bg-dark-900 h-2.5 rounded-full overflow-hidden p-0.5 border border-slate-800">
-                                        <div class="bg-gradient-to-r from-brand-600 via-indigo-500 to-purple-500 h-full rounded-full" style="width: 90%"></div>
-                                    </div>
-                                </div>
-
-                                <div>
-                                    <div class="flex justify-between items-center text-xs font-semibold mb-1">
-                                        <span class="text-slate-200 flex items-center gap-1.5"><i class="fa-solid fa-film text-brand-400"></i> Adobe Premiere</span>
-                                        <span class="text-brand-400">پیشرفته</span>
-                                    </div>
-                                    <div class="w-full bg-dark-900 h-2.5 rounded-full overflow-hidden p-0.5 border border-slate-800">
-                                        <div class="bg-gradient-to-r from-brand-600 via-indigo-500 to-purple-500 h-full rounded-full" style="width: 90%"></div>
-                                    </div>
-                                </div>
-
-                                <div>
-                                    <div class="flex justify-between items-center text-xs font-semibold mb-1">
-                                        <span class="text-slate-200 flex items-center gap-1.5"><i class="fa-solid fa-wand-magic-sparkles text-brand-400"></i> Adobe After Effects</span>
-                                        <span class="text-brand-400">متوسط</span>
-                                    </div>
-                                    <div class="w-full bg-dark-900 h-2.5 rounded-full overflow-hidden p-0.5 border border-slate-800">
-                                        <div class="bg-gradient-to-r from-brand-600 via-indigo-500 to-purple-500 h-full rounded-full" style="width: 60%"></div>
-                                    </div>
-                                </div>
-
-                                <div>
-                                    <div class="flex justify-between items-center text-xs font-semibold mb-1">
-                                        <span class="text-slate-200 flex items-center gap-1.5"><i class="fa-solid fa-object-group text-brand-400"></i> Figma</span>
-                                        <span class="text-brand-400">مقدماتی</span>
-                                    </div>
-                                    <div class="w-full bg-dark-900 h-2.5 rounded-full overflow-hidden p-0.5 border border-slate-800">
-                                        <div class="bg-gradient-to-r from-brand-600 via-indigo-500 to-purple-500 h-full rounded-full" style="width: 20%"></div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- مهارت‌های تکمیلی -->
-                        <div class="glass-card rounded-3xl p-6 sm:p-8">
-                            <h2 class="text-lg font-bold text-white mb-6 flex items-center gap-2 border-b border-slate-700/60 pb-3">
-                                <i class="fa-solid fa-puzzle-piece text-brand-400"></i>
-                                مهارت‌های تکمیلی
-                            </h2>
-                            <div class="flex flex-wrap gap-2 text-xs">
-                                <span class="px-3 py-1.5 rounded-xl bg-dark-900 border border-slate-800 text-slate-200 hover:border-brand-500/50 transition-colors">طراحی پوستر و بنرهای تبلیغاتی</span>
-                                <span class="px-3 py-1.5 rounded-xl bg-dark-900 border border-slate-800 text-slate-200 hover:border-brand-500/50 transition-colors">طراحی مجله و کتاب</span>
-                                <span class="px-3 py-1.5 rounded-xl bg-dark-900 border border-slate-800 text-slate-200 hover:border-brand-500/50 transition-colors">طراحی سربرگ و لوازم اداری</span>
-                                <span class="px-3 py-1.5 rounded-xl bg-dark-900 border border-slate-800 text-slate-200 hover:border-brand-500/50 transition-colors">آموزش برنامه‌نویسی</span>
-                                <span class="px-3 py-1.5 rounded-xl bg-dark-900 border border-slate-800 text-slate-200 hover:border-brand-500/50 transition-colors">طراحی کارت ویزیت و لوگو</span>
-                                <span class="px-3 py-1.5 rounded-xl bg-dark-900 border border-slate-800 text-slate-200 hover:border-brand-500/50 transition-colors">طراحی بروشور و تراکت</span>
-                                <span class="px-3 py-1.5 rounded-xl bg-dark-900 border border-slate-800 text-slate-200 hover:border-brand-500/50 transition-colors">طراحی بیلبورد تبلیغاتی</span>
-                                <span class="px-3 py-1.5 rounded-xl bg-dark-900 border border-slate-800 text-slate-200 hover:border-brand-500/50 transition-colors">ویدئوگرافی</span>
-                                <span class="px-3 py-1.5 rounded-xl bg-dark-900 border border-slate-800 text-slate-200 hover:border-brand-500/50 transition-colors">تدوین فیلم و کلیپ</span>
-                            </div>
-                        </div>
-
-                        <!-- اصول و مهارت‌های هنری -->
-                        <div class="glass-card rounded-3xl p-6 sm:p-8">
-                            <h2 class="text-lg font-bold text-white mb-6 flex items-center gap-2 border-b border-slate-700/60 pb-3">
-                                <i class="fa-solid fa-pen-ruler text-brand-400"></i>
-                                اصول و مهارت‌های هنری
-                            </h2>
-                            <div class="space-y-3 text-xs">
-                                <div class="bg-dark-900 border border-slate-800 rounded-xl p-3"><b class="block text-slate-200 mb-0.5">طراحی هویت بصری</b><p class="text-slate-400 leading-relaxed">تدوین کتابچه راهنمای برند، خلق لوگوتایپ و یکپارچه‌سازی سیستم هویت بصری</p></div>
-                                <div class="bg-dark-900 border border-slate-800 rounded-xl p-3"><b class="block text-slate-200 mb-0.5">رنگ‌شناسی و پالت‌سازی</b><p class="text-slate-400 leading-relaxed">روانشناسی رنگ، هارمونی بصری و پالت‌های کاربردی چاپی و دیجیتال</p></div>
-                                <div class="bg-dark-900 border border-slate-800 rounded-xl p-3"><b class="block text-slate-200 mb-0.5">تایپوگرافی و صفحه‌آرایی</b><p class="text-slate-400 leading-relaxed">ترکیب فونت‌های فارسی و لاتین و گریدبندی حرفه‌ای نشریات</p></div>
-                                <div class="bg-dark-900 border border-slate-800 rounded-xl p-3"><b class="block text-slate-200 mb-0.5">ترکیب‌بندی و تعادل بصری</b><p class="text-slate-400 leading-relaxed">اصول گشتالت، هدایت چشم مخاطب، ریتم و کنتراست در پوستر و شبکه‌های اجتماعی</p></div>
-                                <div class="bg-dark-900 border border-slate-800 rounded-xl p-3"><b class="block text-slate-200 mb-0.5">استانداردهای چاپ</b><p class="text-slate-400 leading-relaxed">تسلط بر CMYK، تفکیک رنگ، اورپرینت، برش و فایل‌های فرمت بزرگ</p></div>
-                            </div>
-                        </div>
-
-                        <!-- مهارت‌های نرم -->
-                        <div class="glass-card rounded-3xl p-6 sm:p-8">
-                            <h2 class="text-lg font-bold text-white mb-6 flex items-center gap-2 border-b border-slate-700/60 pb-3">
-                                <i class="fa-solid fa-brain text-brand-400"></i>
-                                مهارت‌های نرم
-                            </h2>
-
-                            <div class="flex flex-wrap gap-2 text-xs">
-                                <span class="px-3 py-1.5 rounded-xl bg-dark-900 border border-slate-800 text-slate-200 hover:border-brand-500/50 transition-colors">مدیریت زمان و تعهد به ددلاین</span>
-                                <span class="px-3 py-1.5 rounded-xl bg-dark-900 border border-slate-800 text-slate-200 hover:border-brand-500/50 transition-colors">تفکر خلاق و ایده‌پردازی</span>
-                                <span class="px-3 py-1.5 rounded-xl bg-dark-900 border border-slate-800 text-slate-200 hover:border-brand-500/50 transition-colors">ارتباط مؤثر و روحیه تیمی</span>
-                                <span class="px-3 py-1.5 rounded-xl bg-dark-900 border border-slate-800 text-slate-200 hover:border-brand-500/50 transition-colors">دقت بالا در جزئیات بصری</span>
-                                <span class="px-3 py-1.5 rounded-xl bg-dark-900 border border-slate-800 text-slate-200 hover:border-brand-500/50 transition-colors">انعطاف‌پذیری و بازخوردپذیری</span>
-                            </div>
-                        </div>
-
-                        <!-- بخش زبان‌ها -->
-                        <div class="glass-card rounded-3xl p-6 sm:p-8">
-                            <h2 class="text-lg font-bold text-white mb-6 flex items-center gap-2 border-b border-slate-700/60 pb-3">
-                                <i class="fa-solid fa-language text-brand-400"></i>
-                                زبان‌ها
-                            </h2>
-
-                            <div class="space-y-4 text-xs">
-                                <div class="flex items-center justify-between p-3 rounded-xl bg-dark-900 border border-slate-800">
-                                    <span class="font-bold text-slate-200">فارسی</span>
-                                    <span class="text-brand-400 font-semibold">زبان مادری (نیتیو)</span>
-                                </div>
-                                <div class="flex items-center justify-between p-3 rounded-xl bg-dark-900 border border-slate-800">
-                                    <span class="font-bold text-slate-200">انگلیسی</span>
-                                    <span class="text-slate-400">متوسط</span>
-                                </div>
-                                <div class="flex items-center justify-between p-3 rounded-xl bg-dark-900 border border-slate-800">
-                                    <span class="font-bold text-slate-200">فرانسوی</span>
-                                    <span class="text-slate-400">مقدماتی</span>
-                                </div>
-                            </div>
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-        </div>
-
-    </main>
-
-    <!-- Modal for Enlarged Image View -->
-    <div id="image-modal" class="fixed inset-0 z-50 bg-black/90 backdrop-blur-md hidden flex items-center justify-center p-4">
-        <button onclick="closeModal()" class="absolute top-6 left-6 text-white hover:text-brand-500 text-3xl transition-colors">
-            <i class="fa-solid fa-xmark"></i>
-        </button>
-        <img id="modal-img" src="" alt="Zoomed view" class="max-w-full max-h-[90vh] object-contain rounded-xl shadow-2xl">
+      </div>
     </div>
 
-    <footer class="py-8 sec-light band no-print">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <p class="text-xs text-slate-500">© ۱۴۰۵ تمامی حقوق محفوظ است. طراحی و پیاده‌سازی رزومه و پرتفولیو فاطمه احمدنژاد.</p>
-            <div class="flex items-center gap-4 text-slate-400">
-                <a href="https://github.com/fatemeh-ahmadnezhad" target="_blank" class="hover:text-brand-500 transition-colors"><i class="fa-brands fa-github text-lg"></i></a>
-                <a href="https://www.linkedin.com/in/fatemeh-ahmadnezhad" target="_blank" class="hover:text-brand-500 transition-colors"><i class="fa-brands fa-linkedin text-lg"></i></a>
-                <a href="https://t.me/fash_81" target="_blank" class="hover:text-brand-500 transition-colors"><i class="fa-brands fa-telegram text-lg"></i></a>
-            </div>
+    <div class="wrap controls" id="gallery">
+      <div class="chips" role="tablist" aria-label="گروه‌های اصلی">
+        <button type="button" onclick="filterMainGroup('all')" class="chip group-btn is-on" data-group="all">همه پروژه‌ها</button>
+        <button type="button" onclick="filterMainGroup('branding_group')" class="chip group-btn" data-group="branding_group">هویت بصری و برندینگ</button>
+        <button type="button" onclick="filterMainGroup('poster_group')" class="chip group-btn" data-group="poster_group">پوستر و تبلیغات</button>
+        <button type="button" onclick="filterMainGroup('magazine_group')" class="chip group-btn" data-group="magazine_group">مجله و نشریات</button>
+        <button type="button" onclick="filterMainGroup('infographic_group')" class="chip group-btn" data-group="infographic_group">اینفوگرافیک</button>
+      </div>
+
+      <div class="toolbar">
+        <div class="toolbar-left">
+          <div class="select-wrap">
+            <label for="category-select">دسته‌بندی:</label>
+            <select id="category-select" class="sel" onchange="changeSpecificCategory(this.value)">
+              <option value="all" selected>همه دسته‌بندی‌ها</option>
+              <option value="لوگو">لوگو</option>
+              <option value="هویت بصری">هویت بصری</option>
+              <option value="کارت بیزینس">کارت بیزینس</option>
+              <option value="سربرگ">سربرگ</option>
+              <option value="بروشور">بروشور</option>
+              <option value="پوستر">پوستر</option>
+              <option value="بنر">بنر</option>
+              <option value="مجله">مجله</option>
+              <option value="نشریه">نشریه</option>
+              <option value="اینفوگرافیک">اینفوگرافیک</option>
+              <option value="رودمپ">رودمپ</option>
+              <option value="رابط کاربری">رابط کاربری</option>
+            </select>
+            <svg class="icon chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+          </div>
+
+          <div class="select-wrap">
+            <label for="sort-order">مرتب‌سازی:</label>
+            <select id="sort-order" class="sel" onchange="changeSortOrder(this.value)">
+              <option value="featured" selected>منتخب</option>
+              <option value="newest">جدیدترین</option>
+              <option value="oldest">قدیمی‌ترین</option>
+            </select>
+            <svg class="icon chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+          </div>
         </div>
-    </footer>
-<!-- پروژه ها -->
-    <script src="projects/manifest.js"></script>
-    <script>
-        /* ---------- بارگذاری پروژه‌ها از پوشه projects/ ----------
-           هر پروژه یک فایل جدا دارد و با registerProject(...) خودش را ثبت می‌کند.
-           فهرست فایل‌ها در projects/manifest.js است. */
-        const projectsData = [];
 
-        function registerProject(p) {
-            const file = document.currentScript && document.currentScript.dataset.file;
-            if (p.id === undefined || p.id === null || p.id === '') p.id = file || ('p' + (projectsData.length + 1));
-            p.id = String(p.id);
-            if (projectsData.some(x => x.id === p.id)) { console.warn('شناسه (id) تکراری برای پروژه:', p.id, '— این پروژه نادیده گرفته شد.'); return; }
-            ['title', 'category', 'mainGroup', 'coverImage'].forEach(k => { if (!p[k]) console.warn('فیلد ضروری «' + k + '» در پروژه ' + p.id + ' خالی است.'); });
-            p.date = p.date || '';
-            p.colorPalette = p.colorPalette || [];
-            p.galleryRow1 = p.galleryRow1 || [];
-            p.galleryRow2 = p.galleryRow2 || [];
-            projectsData.push(p);
-        }
+        <div class="seg" role="group" aria-label="حالت نمایش">
+          <button type="button" id="view-mode-projects" class="is-on" onclick="setViewMode('projects')">پروژه‌ها</button>
+          <button type="button" id="view-mode-gallery" onclick="setViewMode('gallery')">گالری</button>
+        </div>
+      </div>
+    </div>
 
-        function loadProjects() {
-            const files = window.PROJECT_FILES || [];
-            return Promise.all(files.map(name => new Promise(resolve => {
-                const s = document.createElement('script');
-                s.src = 'projects/' + name + '.js';
-                s.dataset.file = name;
-                s.async = false;                      // ترتیب اجرا = ترتیب manifest
-                s.onload = s.onerror = e => {
-                    if (e && e.type === 'error') console.warn('فایل پروژه پیدا نشد:', s.src);
-                    resolve();
-                };
-                document.head.appendChild(s);
-            })));
-        }
+    <div class="wrap grid-section">
+      <div id="projects-grid" class="projects-grid"></div>
+    </div>
 
-        const FA = n => Number(n).toLocaleString('fa-IR');
-        const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    <section class="reel-sec" aria-label="گزیده تصاویر آثار">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <h2 class="sec-title">ویترین سریع آثار</h2>
+            <span class="sec-sub">برای مشاهده جزئیات هر اثر کلیک کنید</span>
+          </div>
+        </div>
+        <div id="home-reel" class="reel-track"></div>
+      </div>
+    </section>
 
-        let currentProjectIndex = 0, currentMainGroup = 'all', currentCategory = 'all', currentSort = 'featured', currentViewMode = 'projects';
-        let homeFlow = null, detailFlow = null;
+    <section id="about" class="about-sec">
+      <div class="wrap">
+        <div class="about-box">
+          <img src="image/scan0001.jpg" alt="فاطمه احمدنژاد" class="about-photo" loading="lazy">
+          <div>
+            <span class="about-kicker">درباره من</span>
+            <h2>فاطمه احمدنژاد؛ طراح و گرافیست حرفه‌ای</h2>
+            <p>طراح گرافیک دیجیتال با بیش از ۵ سال سابقه فعالیت حرفه‌ای در طراحی و تولید محتوای بصری؛ همکاری با مجموعه‌های آموزشی، فرهنگی و انجمن‌های علمی و اجرای پروژه‌های گرافیکی به‌صورت مستقل و تیمی، با تمرکز بر هویت بصری، صفحه‌آرایی نشریات، محتوای تبلیغاتی و تدوین ویدئو.</p>
+            <div class="about-actions">
+              <button type="button" onclick="showResumePage(event)" class="btn btn-primary">مشاهده رزومه کامل</button>
+              <a href="#contact" onclick="goSection(event,'contact')" class="btn">ارتباط با من</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-        /* ---------- Infinite cover flow ---------- */
-        function createFlow(root, items, onActive, onPick) {
-            const track = root.querySelector('.cf-track'), n = items.length;
-            const M = n < 9 ? n * Math.ceil(9 / n) : n;
-            let gap = innerWidth < 640 ? 90 : 118;
-            const els = [];
-            for (let k = 0; k < M; k++) {
-                const d = document.createElement('div');
-                d.className = 'cf-item'; d.dataset.k = k; d.title = items[k % n].title || '';
-                const im = new Image(); im.decoding = 'async'; im.src = items[k % n].src; im.alt = ''; im.draggable = false;
-                d.appendChild(im); track.appendChild(d); els.push(d);
-            }
-            const ac = new AbortController(), sig = { signal: ac.signal };
-            let pos = 0, target = 0, raf = 0, last = 0, active = -1, dragging = false, hover = false, lastTouch = 0, vis = true;
+    <section id="contact" class="contact-sec">
+      <div class="wrap">
+        <h2>آیا پروژه‌ای در ذهن دارید؟</h2>
+        <p>بیایید درباره ایده شما صحبت کنیم و آن را به یک اثر بصری متمایز و ماندگار تبدیل کنیم.</p>
+        <a href="mailto:fatemehahmadnezhad.sh@gmail.com" class="btn btn-primary">ارسال پیام مستقیم</a>
+      </div>
+    </section>
+  </section>
 
-            function layout() {
-                els.forEach((el, k) => {
-                    let d = k - pos; d -= M * Math.round(d / M);
-                    const a = Math.abs(d);
-                    if (a > 5.5) { el.style.visibility = 'hidden'; return; }
-                    el.style.visibility = '';
-                    const x = Math.sign(d) * (a <= 1 ? a * gap : gap + (a - 1) * gap * .66);
-                    const sc = a < 1 ? 1.34 - .42 * a : Math.max(.5, .92 - .13 * (a - 1));
-                    const op = a < 1 ? 1 - .42 * a : Math.max(.06, .58 - .18 * (a - 1));
-                    const bl = a < 1 ? a * 1.4 : Math.min(5, 1.4 + (a - 1) * 1.2);
-                    el.style.transform = `translate3d(${x}px,0,${-a * 36}px) rotateY(${-Math.max(-2, Math.min(2, d)) * 8}deg) scale(${sc})`;
-                    el.style.opacity = op;
-                    el.style.filter = bl > .05 ? `blur(${bl.toFixed(2)}px)` : 'none';
-                    el.style.zIndex = 100 - Math.round(a * 10);
-                    el.classList.toggle('on', a < .5);
-                });
-                const idx = (((Math.round(pos) % M) + M) % M) % n;
-                if (idx !== active) { active = idx; onActive(idx); }
-            }
-            function tick(t) {
-                const dt = Math.min(.05, (t - last) / 1000 || .016); last = t;
-                pos += (target - pos) * (1 - Math.exp(-dt * (dragging ? 18 : 5.5)));
-                if (Math.abs(target - pos) < .0008 && !dragging) { pos = target; layout(); raf = 0; return; }
-                layout(); raf = requestAnimationFrame(tick);
-            }
-            function kick() { if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } }
-            function go(t) { target = t; lastTouch = Date.now(); kick(); }
+  <!-- صفحه جزئیات پروژه -->
+  <section id="project-detail-page" class="page-view detail-page">
+    <div class="wrap">
+      <div class="back-bar">
+        <button type="button" onclick="showHomePage(event)" class="btn btn-sm">→ بازگشت به لیست پروژه‌ها</button>
+      </div>
 
-            root.querySelectorAll('.cf-btn').forEach(b => b.addEventListener('click', () => go(Math.round(target) + Number(b.dataset.d)), sig));
-            track.addEventListener('keydown', e => {
-                if (e.key === 'ArrowRight') { e.preventDefault(); go(Math.round(target) + 1); }
-                if (e.key === 'ArrowLeft') { e.preventDefault(); go(Math.round(target) - 1); }
-            }, sig);
+      <div class="detail-hero">
+        <div class="detail-top">
+          <span id="detail-category" class="tag">دسته‌بندی</span>
+          <span id="detail-date" class="sec-sub">---</span>
+        </div>
+        <h1 id="detail-title">عنوان پروژه</h1>
+        <p id="detail-description" class="detail-summary">---</p>
 
-            let sx = 0, st = 0, moved = 0, lx = 0, lt = 0, vx = 0;
-            track.addEventListener('pointerdown', e => { dragging = true; sx = lx = e.clientX; st = target; moved = 0; lt = e.timeStamp; vx = 0; track.setPointerCapture(e.pointerId); kick(); }, sig);
-            track.addEventListener('pointermove', e => {
-                if (!dragging) return;
-                moved = Math.max(moved, Math.abs(e.clientX - sx));
-                const dt = e.timeStamp - lt || 1; vx = .8 * vx + .2 * ((e.clientX - lx) / dt); lx = e.clientX; lt = e.timeStamp;
-                target = st - (e.clientX - sx) / gap; lastTouch = Date.now();
-            }, sig);
-            const up = e => {
-                if (!dragging) return; dragging = false;
-                if (moved < 6) {
-                    const el = document.elementFromPoint(e.clientX, e.clientY)?.closest('.cf-item');
-                    if (el) { let d = el.dataset.k - pos; d -= M * Math.round(d / M); if (Math.abs(d) < .5 && onPick) onPick(items[el.dataset.k % n]); else go(Math.round(pos + d)); } else go(Math.round(target));
-                } else go(Math.round(target - vx * 240 / gap));
-            };
-            track.addEventListener('pointerup', up, sig); track.addEventListener('pointercancel', up, sig);
+        <div class="meta-grid">
+          <div class="meta-cell"><span class="meta-l">مشتری</span><span id="detail-client" class="meta-v">---</span></div>
+          <div class="meta-cell"><span class="meta-l">نقش مجری</span><span id="detail-role" class="meta-v">---</span></div>
+          <div class="meta-cell"><span class="meta-l">ابزارها</span><span id="detail-tools" class="meta-v">---</span></div>
+          <div class="meta-cell"><span class="meta-l">سبک / الهام</span><span id="detail-style" class="meta-v">---</span></div>
+          <div class="meta-cell"><span class="meta-l">پالت رنگی (کلیک برای کپی)</span><div id="detail-palette" class="swatches"></div></div>
+        </div>
+      </div>
 
-            let wl = 0;
-            track.addEventListener('wheel', e => {
-                const dx = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : (e.shiftKey ? e.deltaY : 0);
-                if (!dx) return; e.preventDefault();
-                const now = Date.now(); if (now - wl < 260) return; wl = now;
-                go(Math.round(target) + (dx > 0 ? 1 : -1));
-            }, { passive: false, signal: ac.signal });
+      <div class="viewer-card">
+        <div id="detail-stage"></div>
+      </div>
 
-            root.addEventListener('pointerenter', () => hover = true, sig);
-            root.addEventListener('pointerleave', () => hover = false, sig);
-            addEventListener('resize', () => { gap = innerWidth < 640 ? 90 : 118; layout(); }, sig);
-            const io = new IntersectionObserver(([en]) => vis = en.isIntersecting); io.observe(root);
-            const timer = setInterval(() => {
-                if (!reduceMotion && vis && !dragging && !hover && !document.hidden && Date.now() - lastTouch > 7000) { target = Math.round(target) + 1; kick(); }
-            }, 5200);
+      <div class="case-grid">
+        <div class="panel">
+          <h2>رویکرد دیزاین و اجرا</h2>
+          <div id="detail-design-approach" class="prose"></div>
+          <div id="detail-approach-image-container" hidden>
+            <img id="detail-approach-image" src="" alt="تصویر رویکرد دیزاین" class="case-img" onclick="openModal(this.src)" loading="lazy">
+          </div>
+        </div>
 
-            layout();
-            return { destroy() { cancelAnimationFrame(raf); clearInterval(timer); io.disconnect(); ac.abort(); } };
-        }
+        <div class="panel">
+          <h2>تایپوگرافی و فونت‌ها</h2>
+          <div class="typo-specs">
+            <div class="typo-spec"><span>فونت</span><strong id="detail-typo-font">---</strong></div>
+            <div class="typo-spec"><span>وزن فونت</span><strong id="detail-typo-weight">---</strong></div>
+            <div class="typo-spec"><span>سایز فونت</span><strong id="detail-typo-size">---</strong></div>
+          </div>
+          <div id="detail-typography" class="prose"></div>
+          <div id="detail-typo-sample-container" hidden>
+            <img id="detail-typo-sample-image" src="" alt="نمونه فونت" class="case-img" onclick="openModal(this.src)" loading="lazy">
+          </div>
+          <div id="detail-typo-desc-img-container" hidden>
+            <img id="detail-typo-desc-image" src="" alt="تصویر تایپوگرافی" class="case-img" onclick="openModal(this.src)" loading="lazy">
+          </div>
+        </div>
+      </div>
 
-        /* ---------- Home slider (images only) ---------- */
-        function mountHomeSlider(list) {
-            const host = document.getElementById('home-slider');
-            if (homeFlow) { homeFlow.destroy(); homeFlow = null; }
-            host.innerHTML = '';
-            if (!list.length) return;
-            host.innerHTML = '<div class="cf"><div class="cf-track" tabindex="0" aria-label="آثار؛ با کشیدن یا کلیدهای جهت‌دار حرکت دهید"></div></div>';
-            const items = [];
-            list.forEach(p => {
-                const seen = new Set();
-                [p.coverImage, ...(p.galleryRow1 || []), ...(p.galleryRow2 || []), p.approachImage, p.typoSampleImage, p.typoDescImage]
-                    .forEach(src => { if (src && !seen.has(src)) { seen.add(src); items.push({ src, id: p.id, title: p.title }); } });
-            });
-            homeFlow = createFlow(host.firstChild, items, () => {}, it => openProjectDetail(it.id));
-        }
+      <div class="proj-pager">
+        <button type="button" id="prev-project-btn" onclick="navigateProject(-1)" class="pager-btn">
+          <span>→</span>
+          <div><small>پروژه قبلی</small><strong id="prev-project-title">---</strong></div>
+        </button>
+        <button type="button" id="next-project-btn" onclick="navigateProject(1)" class="pager-btn">
+          <div style="text-align:left"><small>پروژه بعدی</small><strong id="next-project-title">---</strong></div>
+          <span>←</span>
+        </button>
+      </div>
+    </div>
+  </section>
 
-        /* ---------- Project gallery: big slider + 8 thumbnails ---------- */
-        function swapImage(canvas, src, alt) {
-            const old = [...canvas.children], img = new Image();
-            img.className = 'layer'; img.alt = alt || ''; img.src = src; canvas.appendChild(img);
-            if (reduceMotion || !old.length) { old.forEach(x => x.remove()); return; }
-            img.style.opacity = 0;
-            const run = () => {
-                img.animate([{ opacity: 0, transform: 'scale(1.04)', filter: 'blur(12px)' }, { opacity: 1, transform: 'scale(1)', filter: 'blur(0)' }], { duration: 1100, easing: 'cubic-bezier(.16,.8,.2,1)', fill: 'forwards' });
-                old.forEach(x => { x.animate([{ opacity: 1, filter: 'blur(0)' }, { opacity: 0, filter: 'blur(14px)', transform: 'scale(.985)' }], { duration: 850, easing: 'ease', fill: 'forwards' }).onfinish = () => x.remove(); });
-            };
-            img.decode().then(run, run);
-        }
+  <!-- صفحه رزومه -->
+  <section id="resume-page" class="page-view resume-page">
+    <div class="wrap">
+      <div class="back-bar no-print">
+        <button type="button" onclick="showHomePage(event)" class="btn btn-sm">→ بازگشت به نمونه‌کارها</button>
+        <button type="button" onclick="window.print()" class="btn btn-primary btn-sm">چاپ / ذخیره PDF رزومه</button>
+      </div>
 
-        function mountGallery(host, imgs, title) {
-            const n = imgs.length;
-            host.innerHTML = `<div class="gal">
-                <div class="stage-frame" role="button" tabindex="0" aria-label="بزرگ‌نمایی تصویر"><div class="stage-canvas"></div>
-                    ${n > 1 ? '<button class="gal-arrow l" data-d="1" aria-label="تصویر بعدی"><i class="fa-solid fa-chevron-left"></i></button><button class="gal-arrow r" data-d="-1" aria-label="تصویر قبلی"><i class="fa-solid fa-chevron-right"></i></button>' : ''}
-                    <span class="gal-count"></span></div>
-                <div class="thumbs">${imgs.map((s, i) => `<button class="thumb" data-i="${i}" aria-label="تصویر ${FA(i + 1)}"><img src="${s}" alt="" loading="lazy"></button>`).join('')}</div></div>`;
-            const canvas = host.querySelector('.stage-canvas'), frame = host.querySelector('.stage-frame'), count = host.querySelector('.gal-count'), thumbs = [...host.querySelectorAll('.thumb')];
-            let cur = -1, touched = 0, hover = false, vis = true;
-            function show(i) {
-                i = (i % n + n) % n; if (i === cur) return; cur = i;
-                swapImage(canvas, imgs[i], title);
-                thumbs.forEach((t, k) => t.classList.toggle('on', k === i));
-                count.textContent = `${FA(i + 1)} / ${FA(n)}`;
-            }
-            const user = i => { touched = Date.now(); show(i); };
-            thumbs.forEach(t => t.addEventListener('click', () => user(Number(t.dataset.i))));
-            host.querySelectorAll('.gal-arrow').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); user(cur + Number(b.dataset.d)); }));
-            frame.addEventListener('click', () => openModal(imgs[cur]));
-            frame.addEventListener('keydown', e => {
-                if (e.key === 'Enter') openModal(imgs[cur]);
-                if (e.key === 'ArrowLeft') user(cur + 1);
-                if (e.key === 'ArrowRight') user(cur - 1);
-            });
-            let sx = null;
-            frame.addEventListener('pointerdown', e => { sx = e.clientX; });
-            frame.addEventListener('pointerup', e => {
-                if (sx !== null && Math.abs(e.clientX - sx) > 40) { user(cur + (e.clientX < sx ? 1 : -1)); frame.dataset.sw = 1; setTimeout(() => delete frame.dataset.sw, 50); }
-                sx = null;
-            });
-            frame.addEventListener('click', e => { if (frame.dataset.sw) e.stopImmediatePropagation(); }, true);
-            host.addEventListener('pointerenter', () => hover = true); host.addEventListener('pointerleave', () => hover = false);
-            const io = new IntersectionObserver(([en]) => vis = en.isIntersecting); io.observe(host);
-            const timer = setInterval(() => { if (n > 1 && !reduceMotion && vis && !hover && !document.hidden && Date.now() - touched > 8000) show(cur + 1); }, 6000);
-            show(0);
-            return { destroy() { clearInterval(timer); io.disconnect(); } };
-        }
+      <div class="resume-head">
+        <img src="image/scan0001.jpg" alt="فاطمه احمدنژاد" class="resume-photo" loading="lazy">
+        <div>
+          <h1 class="resume-name">فاطمه احمدنژاد</h1>
+          <p class="resume-role">گرافیست، تدوینگر و صفحه‌آرا / طراح هویت بصری</p>
+          <p class="resume-bio">طراح گرافیک دیجیتال با بیش از ۵ سال سابقه فعالیت حرفه‌ای در زمینه طراحی و تولید محتوای بصری، همکاری با مجموعه‌های آموزشی، فرهنگی و انجمن‌های علمی و اجرای پروژه‌های گرافیکی به‌صورت مستقل و تیمی. دارای تجربه در طراحی هویت بصری، محتوای تبلیغاتی و شبکه‌های اجتماعی، نشریات و اقلام گرافیکی متنوع، با تمرکز بر ترکیب خلاقیت، زیبایی‌شناسی و انتقال مؤثر پیام. در کنار فعالیت حرفه‌ای در حوزه گرافیک، دانشجوی کارشناسی ارشد مهندسی کامپیوتر (گرایش نرم‌افزار) در دانشگاه اصفهان هستم.</p>
+          <div class="contact-pills">
+            <a href="tel:09337213591" class="contact-pill" dir="ltr">0933 721 3591</a>
+            <a href="mailto:fatemehahmadnezhad.sh@gmail.com" class="contact-pill">fatemehahmadnezhad.sh@gmail.com</a>
+            <span class="contact-pill">اصفهان</span>
+            <a href="https://t.me/fash_81" target="_blank" class="contact-pill" dir="ltr">@fash_81</a>
+            <a href="https://www.linkedin.com/in/fatemeh-ahmadnezhad" target="_blank" class="contact-pill" dir="ltr">in/fatemeh-ahmadnezhad</a>
+          </div>
+        </div>
+      </div>
 
-        /* ---------- Filters + index ---------- */
-        function getFiltered() {
-            let f = [...projectsData];
-            if (currentMainGroup !== 'all') f = f.filter(p => p.mainGroup === currentMainGroup);
-            if (currentCategory !== 'all') f = f.filter(p => p.category === currentCategory);
-            f.sort((a, b) => {
-                if (currentSort === 'featured') return (b.score || 0) - (a.score || 0);
-                const da = a.date.replace(/\//g, ''), db = b.date.replace(/\//g, '');
-                return currentSort === 'newest' ? db.localeCompare(da) : da.localeCompare(db);
-            });
-            return f;
-        }
+      <div class="resume-layout">
+        <div class="resume-col">
+          <div class="r-card">
+            <h2 class="r-title">سوابق شغلی و تجربیات حرفه‌ای</h2>
+            <div class="timeline">
 
-        function renderGrid(filtered) {
-            const grid = document.getElementById('projects-grid');
-            grid.innerHTML = '';
-            if (filtered.length === 0) {
-                grid.className = 'text-center py-12';
-                grid.innerHTML = `<div class="glass-card p-8 rounded-3xl max-w-md mx-auto"><i class="fa-solid fa-folder-open text-4xl text-slate-500 mb-3 block"></i><p class="text-slate-300 font-medium">پروژه‌ای در این دسته‌بندی یافت نشد.</p></div>`;
-                return;
-            }
-            const tiles = currentViewMode === 'gallery';
-            grid.className = tiles ? 'grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-3' : 'grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4';
-            filtered.forEach(p => {
-                const card = document.createElement('article');
-                card.className = 'work' + (tiles ? ' tile' : '');
-                card.tabIndex = 0; card.setAttribute('role', 'link'); card.setAttribute('aria-label', p.title);
-                card.onclick = () => openProjectDetail(p.id);
-                card.onkeydown = e => { if (e.key === 'Enter') openProjectDetail(p.id); };
-                card.innerHTML = `<div class="work-img"><img src="${p.coverImage}" alt="${p.title}" loading="lazy">
-                    <span class="work-cat">${p.category}</span><span class="work-go"><i class="fa-solid fa-arrow-left"></i></span>
-                    <div class="work-info"><h3>${p.title}</h3><small>${p.date}</small><p>${p.description}</p></div></div>`;
-                grid.appendChild(card);
-            });
-        }
-        (function () {
-            const g = document.getElementById('projects-grid');
-            if (!matchMedia('(hover:hover)').matches) return;
-            g.addEventListener('pointermove', e => {
-                const c = e.target.closest('.work'); if (!c) return;
-                const r = c.getBoundingClientRect(), px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
-                c.style.setProperty('--mx', px * 100 + '%'); c.style.setProperty('--my', py * 100 + '%');
-                if (!reduceMotion) c.style.transform = `perspective(900px) rotateY(${(px - .5) * -7}deg) rotateX(${(py - .5) * 7}deg) translateY(-5px)`;
-            });
-            g.addEventListener('pointerout', e => { const c = e.target.closest('.work'); if (c && !c.contains(e.relatedTarget)) c.style.transform = ''; });
-        })();
+              <article class="job is-current">
+                <div class="job-top"><h3>گرافیست و تدوینگر (فریلنسر)</h3><span class="job-date">شهریور ۱۴۰۰ تا کنون · ۵ سال و ۲ ماه</span></div>
+                <p class="job-org">فریلنسر · کرج</p>
+                <ul class="job-list">
+                  <li>ارائه خدمات تخصصی طراحی گرافیک و تولید محتوای بصری به مشتریان و کسب‌وکارهای مختلف.</li>
+                  <li>طراحی هویت بصری، لوگو، پوستر، بنر، بروشور، کاتالوگ و محتوای تبلیغاتی و دیجیتال.</li>
+                </ul>
+                <div class="job-extra" hidden>
+                  <ul class="job-list" style="margin-top:.3rem">
+                    <li>طراحی محتوای گرافیکی برای شبکه‌های اجتماعی، کمپین‌های تبلیغاتی و معرفی محصولات و خدمات.</li>
+                    <li>تدوین و ویرایش ویدئوهای تبلیغاتی، معرفی، آموزشی و محتوای شبکه‌های اجتماعی.</li>
+                    <li>مدیریت مستقل پروژه‌ها از دریافت سفارش و ایده‌پردازی تا تحویل نهایی و مدیریت هم‌زمان چند پروژه.</li>
+                  </ul>
+                </div>
+                <button type="button" class="job-toggle" onclick="toggleJob(this)">بیشتر</button>
+              </article>
 
-        function renderProjects() { const f = getFiltered(); mountHomeSlider(f); renderGrid(f); }
-        function syncChips() { document.querySelectorAll('.group-btn').forEach(b => b.classList.toggle('is-on', b.dataset.group === currentMainGroup)); }
-        function filterMainGroup(g) { currentMainGroup = g; currentCategory = 'all'; document.getElementById('category-select').value = 'all'; syncChips(); renderProjects(); }
-        function changeSpecificCategory(c) { currentCategory = c; if (c !== 'all') currentMainGroup = 'all'; syncChips(); renderProjects(); }
-        function changeSortOrder(o) { currentSort = o; renderProjects(); }
-        function setViewMode(m) {
-            currentViewMode = m;
-            document.getElementById('view-mode-projects').classList.toggle('is-on', m === 'projects');
-            document.getElementById('view-mode-gallery').classList.toggle('is-on', m === 'gallery');
-            renderGrid(getFiltered());
-        }
+              <article class="job">
+                <div class="job-top"><h3>طراح هویت بصری و لوگو | دوره ۲۹ المپیاد زیست‌شناسی</h3><span class="job-date">مرداد تا شهریور ۱۴۰۵</span></div>
+                <p class="job-org">کمیته المپیاد زیست‌شناسی باشگاه دانش‌پژوهان جوان · تهران</p>
+                <ul class="job-list">
+                  <li>طراحی لوگوی اختصاصی دوره بیست‌ونهم المپیاد علمی دانش‌آموزی زیست‌شناسی با رویکرد هویت‌سازی بصری.</li>
+                  <li>ایده‌پردازی و توسعه کانسپت گرافیکی متناسب با مفاهیم علمی و ماهیت رقابتی المپیاد.</li>
+                </ul>
+              </article>
 
-        /* ---------- Project detail ---------- */
-        function openProjectDetail(id) {
-            const index = projectsData.findIndex(p => p.id === id);
-            if (index === -1) return;
-            currentProjectIndex = index;
-            const project = projectsData[index];
+              <article class="job">
+                <div class="job-top"><h3>گرافیست و تدوینگر</h3><span class="job-date">بهمن ۱۴۰۴ تا شهریور ۱۴۰۵ · ۷ ماه</span></div>
+                <p class="job-org">کمیته فارغ‌التحصیلان باشگاه دانش‌پژوهان جوان · تهران</p>
+                <ul class="job-list">
+                  <li>طراحی پوستر، بنر، بروشور، اینفوگرافیک و اقلام اطلاع‌رسانی برای رویدادها و برنامه‌های علمی.</li>
+                  <li>تدوین و ویرایش ویدئوهای تبلیغاتی، معرفی، آموزشی و گزارش رویدادها.</li>
+                </ul>
+                <div class="job-extra" hidden>
+                  <ul class="job-list" style="margin-top:.3rem">
+                    <li>مشارکت در توسعه و یکپارچه‌سازی هویت بصری پروژه‌ها و آماده‌سازی محتوا برای شبکه‌های اجتماعی.</li>
+                  </ul>
+                </div>
+                <button type="button" class="job-toggle" onclick="toggleJob(this)">بیشتر</button>
+              </article>
 
-            document.getElementById('detail-title').innerText = project.title;
-            document.getElementById('detail-category').innerText = project.category;
-            document.getElementById('detail-date').innerText = project.date;
-            document.getElementById('detail-client').innerText = project.client;
-            document.getElementById('detail-role').innerText = project.role;
-            document.getElementById('detail-tools').innerText = project.tools;
-            document.getElementById('detail-style').innerText = project.style || '---';
-            document.getElementById('detail-description').innerText = project.description;
+              <article class="job">
+                <div class="job-top"><h3>مدرس Adobe InDesign | دوره صفر تا مهارت</h3><span class="job-date">دی ۱۴۰۴ · ۶ ساعت</span></div>
+                <p class="job-org">انجمن علمی آمار دانشگاه قم</p>
+                <ul class="job-list">
+                  <li>آموزش مبانی صفحه‌آرایی، سندهای چندصفحه‌ای، تایپوگرافی، استایل‌ها و خروجی‌گیری استاندارد چاپ و دیجیتال.</li>
+                </ul>
+              </article>
 
-            const paletteContainer = document.getElementById('detail-palette');
-            paletteContainer.innerHTML = '';
-            if (project.colorPalette && project.colorPalette.length > 0) {
-                project.colorPalette.forEach(color => {
-                    const circle = document.createElement('div');
-                    circle.className = 'w-6 h-6 rounded-full border border-white/20 shadow-sm transition-transform hover:scale-110';
-                    circle.style.backgroundColor = color; circle.title = color;
-                    paletteContainer.appendChild(circle);
-                });
-            } else paletteContainer.innerText = '---';
+              <article class="job">
+                <div class="job-top"><h3>مدرس Adobe Photoshop | دوره صفر تا مهارت</h3><span class="job-date">آذر ۱۴۰۴ · ۱۰ ساعت</span></div>
+                <p class="job-org">انجمن علمی آمار دانشگاه قم</p>
+                <ul class="job-list">
+                  <li>آموزش ابزارهای اصلی، کار با لایه‌ها و ماسک‌ها، اصلاح رنگ و نور و اجرای پروژه‌های عملی.</li>
+                </ul>
+              </article>
 
-            document.getElementById('detail-design-approach').innerHTML = project.designApproach || '<p>---</p>';
+              <article class="job">
+                <div class="job-top"><h3>گرافیست و صفحه‌آرا</h3><span class="job-date">مهر ۱۴۰۱ تا تیر ۱۴۰۴ · ۲ سال و ۹ ماه</span></div>
+                <p class="job-org">انجمن علمی دانشجویی علوم کامپیوتر دانشگاه خوارزمی · کرج</p>
+                <ul class="job-list">
+                  <li>طراحی و صفحه‌آرایی نشریه علمی «صفر و یک» (جلد، صفحات داخلی، نمودارها و هویت بصری).</li>
+                  <li>طراحی پوستر، بنر و محتوای تبلیغاتی رویدادها و کارگاه‌های انجمن علمی.</li>
+                </ul>
+                <div class="job-extra" hidden>
+                  <ul class="job-list" style="margin-top:.3rem">
+                    <li>کسب عنوان شایسته تقدیر در چهاردهمین جشنواره بین‌المللی حرکت (بخش نشریه و بخش محتوای علمی دیجیتال، ۱۴۰۳).</li>
+                    <li>انتخاب نشریه «صفر و یک» به‌عنوان نشریه برگزیده آثار برتر در سومین جشنواره سراسری «تیتر» (۱۴۰۳).</li>
+                  </ul>
+                </div>
+                <button type="button" class="job-toggle" onclick="toggleJob(this)">بیشتر</button>
+              </article>
 
-            const setImg = (cid, iid, src) => {
-                const c = document.getElementById(cid);
-                if (src) { document.getElementById(iid).src = src; c.classList.remove('hidden'); } else c.classList.add('hidden');
-            };
-            setImg('detail-approach-image-container', 'detail-approach-image', project.approachImage);
-            document.getElementById('detail-typo-font').innerText = project.typoFont || '---';
-            document.getElementById('detail-typo-weight').innerText = project.typoWeight || '---';
-            document.getElementById('detail-typo-size').innerText = project.typoSize || '---';
-            setImg('detail-typo-sample-container', 'detail-typo-sample-image', project.typoSampleImage);
-            document.getElementById('detail-typography').innerText = project.typography || '---';
-            setImg('detail-typo-desc-img-container', 'detail-typo-desc-image', project.typoDescImage);
+              <article class="job">
+                <div class="job-top"><h3>صفحه‌آرا</h3><span class="job-date">آبان تا بهمن ۱۴۰۳ · ۳ ماه</span></div>
+                <p class="job-org">نشریه علمی دانشجویی «صفیر» (مهندسی صنایع خوارزمی) · کرج</p>
+                <ul class="job-list">
+                  <li>طراحی گرافیکی جلد و صفحه‌آرایی کامل یک شماره از نشریه تخصصی حوزه مهندسی صنایع.</li>
+                </ul>
+              </article>
 
-            updateNavigationButtons();
-            showPage('project-detail-page');
+              <article class="job">
+                <div class="job-top"><h3>مدرس نرم‌افزارهای گرافیکی | دوره صفر تا مهارت</h3><span class="job-date">آذر ۱۴۰۳ · ۸ ساعت</span></div>
+                <p class="job-org">انجمن علمی دانشجویی علوم کامپیوتر دانشگاه خوارزمی · کرج</p>
+                <ul class="job-list">
+                  <li>تدریس کاربردی Adobe Illustrator ،Photoshop و InDesign با تمرکز بر پروژه‌های عملی.</li>
+                </ul>
+              </article>
 
-            const seen = new Set();
-            const imgs = [project.coverImage, ...(project.galleryRow1 || []), ...(project.galleryRow2 || [])].filter(s => s && !seen.has(s) && seen.add(s)).slice(0, 8);
-            if (detailFlow) detailFlow.destroy();
-            detailFlow = mountGallery(document.getElementById('detail-stage'), imgs, project.title);
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
+              <article class="job">
+                <div class="job-top"><h3>طراح پوسترهای خبری</h3><span class="job-date">۱۴۰۳</span></div>
+                <p class="job-org">سایت دانشگاه خوارزمی</p>
+              </article>
 
-        function navigateProject(direction) {
-            const i = currentProjectIndex + direction;
-            if (i >= 0 && i < projectsData.length) openProjectDetail(projectsData[i].id);
-        }
+              <article class="job">
+                <div class="job-top"><h3>گرافیست و تدوینگر</h3><span class="job-date">تابستان ۱۴۰۲</span></div>
+                <p class="job-org">آکادمی آموزشی آس</p>
+              </article>
 
-        function updateNavigationButtons() {
-            const prev = document.getElementById('prev-project-btn'), next = document.getElementById('next-project-btn');
-            if (currentProjectIndex > 0) { prev.style.visibility = 'visible'; document.getElementById('prev-project-title').innerText = projectsData[currentProjectIndex - 1].title; }
-            else prev.style.visibility = 'hidden';
-            if (currentProjectIndex < projectsData.length - 1) { next.style.visibility = 'visible'; document.getElementById('next-project-title').innerText = projectsData[currentProjectIndex + 1].title; }
-            else next.style.visibility = 'hidden';
-        }
+              <article class="job">
+                <div class="job-top"><h3>گرافیست و تدوینگر</h3><span class="job-date">۱۴۰۰ تا ۱۴۰۲</span></div>
+                <p class="job-org">مدرسه استعدادهای درخشان فرزانگان ۴ کرج</p>
+              </article>
+            </div>
+          </div>
 
-        /* ---------- Pages / modal ---------- */
-        function showPage(pageId) {
-            document.querySelectorAll('.page-view').forEach(p => { p.classList.remove('page-active'); p.classList.add('page-hidden'); });
-            const a = document.getElementById(pageId);
-            if (a) { a.classList.remove('page-hidden'); a.classList.add('page-active'); }
-        }
-        function showHomePage(e) { if (e) e.preventDefault(); showPage('home-page'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
-        function showResumePage(e) { if (e) e.preventDefault(); showPage('resume-page'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
-        function scrollToSection(id) { setTimeout(() => { const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: 'smooth' }); }, 100); }
-        function openModal(src) { if (!src) return; document.getElementById('modal-img').src = src; document.getElementById('image-modal').classList.remove('hidden'); }
-        function closeModal() { document.getElementById('image-modal').classList.add('hidden'); }
-        addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+          <div class="r-card">
+            <h2 class="r-title">سوابق تحصیلی</h2>
+            <div class="edu-item">
+              <div><h3>کارشناسی ارشد مهندسی کامپیوتر - نرم‌افزار</h3><p>اصفهان · دانشگاه اصفهان</p></div>
+              <span class="job-date">در حال تحصیل · از ۱۴۰۵</span>
+            </div>
+            <div class="edu-item">
+              <div><h3>کارشناسی علوم کامپیوتر</h3><p>تهران · دانشگاه خوارزمی</p></div>
+              <span class="job-date">۱۴۰۰ - ۱۴۰۴</span>
+            </div>
+          </div>
 
-        function toggleJob(btn) {
-            const box = btn.previousElementSibling, open = box.hasAttribute('hidden');
-            box.toggleAttribute('hidden', !open);
-            btn.setAttribute('aria-expanded', open);
-            btn.firstElementChild.textContent = open ? 'کمتر' : 'بیشتر';
-        }
-        window.onload = async () => { await loadProjects(); renderProjects(); };
-    </script>
+          <div class="r-card">
+            <h2 class="r-title">افتخارات و دستاوردها</h2>
+            <div class="awards-grid">
+              <div class="award-item"><div><h4>مدال نقره جهانی</h4><p>المپیاد علوم زمین</p></div><span class="job-date">۱۴۰۱</span></div>
+              <div class="award-item"><div><h4>مدال طلای کشوری</h4><p>المپیاد علمی علوم زمین</p></div><span class="job-date">۱۴۰۰</span></div>
+              <div class="award-item"><div><h4>برگزیده طرح شهید وزوایی</h4><p>بنیاد ملی نخبگان</p></div><span class="job-date">۱۴۰۳</span></div>
+              <div class="award-item"><div><h4>شایسته تقدیر جشنواره حرکت</h4><p>بخش محتوای علمی دیجیتال</p></div><span class="job-date">۱۴۰۳</span></div>
+              <div class="award-item"><div><h4>شایسته تقدیر جشنواره حرکت</h4><p>بخش نشریه</p></div><span class="job-date">۱۴۰۳</span></div>
+              <div class="award-item"><div><h4>نشریه برگزیده آثار برتر</h4><p>جشنواره سراسری «تیتر»</p></div><span class="job-date">۱۴۰۳</span></div>
+              <div class="award-item"><div><h4>برگزیده مسابقات فرهنگی و هنری</h4><p>مرحله کشوری</p></div><span class="job-date">۱۳۹۸</span></div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="resume-col">
+          <div class="r-card">
+            <h2 class="r-title">ابزارها و نرم‌افزارها</h2>
+            <div class="skill-bar"><div class="skill-row"><span>Adobe Illustrator</span><span>پیشرفته</span></div><div class="track"><div class="fill" style="width:90%"></div></div></div>
+            <div class="skill-bar"><div class="skill-row"><span>Adobe Photoshop</span><span>پیشرفته</span></div><div class="track"><div class="fill" style="width:90%"></div></div></div>
+            <div class="skill-bar"><div class="skill-row"><span>Adobe InDesign</span><span>پیشرفته</span></div><div class="track"><div class="fill" style="width:90%"></div></div></div>
+            <div class="skill-bar"><div class="skill-row"><span>Adobe Premiere</span><span>پیشرفته</span></div><div class="track"><div class="fill" style="width:90%"></div></div></div>
+            <div class="skill-bar"><div class="skill-row"><span>Adobe After Effects</span><span>متوسط</span></div><div class="track"><div class="fill" style="width:60%"></div></div></div>
+            <div class="skill-bar"><div class="skill-row"><span>Figma</span><span>مقدماتی</span></div><div class="track"><div class="fill" style="width:20%"></div></div></div>
+          </div>
+
+          <div class="r-card">
+            <h2 class="r-title">مهارت‌های تکمیلی</h2>
+            <div class="pill-list">
+              <span class="pill-item">پوستر و بنر تبلیغاتی</span>
+              <span class="pill-item">مجله و کتاب</span>
+              <span class="pill-item">سربرگ و ست اداری</span>
+              <span class="pill-item">آموزش برنامه‌نویسی</span>
+              <span class="pill-item">کارت ویزیت و لوگو</span>
+              <span class="pill-item">بروشور و تراکت</span>
+              <span class="pill-item">بیلبورد تبلیغاتی</span>
+              <span class="pill-item">ویدئوگرافی</span>
+              <span class="pill-item">تدوین فیلم و کلیپ</span>
+            </div>
+          </div>
+
+          <div class="r-card">
+            <h2 class="r-title">اصول و مهارت‌های هنری</h2>
+            <div class="principle"><strong>طراحی هویت بصری</strong><p>تدوین کتابچه راهنمای برند، خلق لوگوتایپ و یکپارچه‌سازی سیستم بصری</p></div>
+            <div class="principle"><strong>رنگ‌شناسی و پالت‌سازی</strong><p>روانشناسی رنگ، هارمونی و پالت‌های کاربردی چاپی و دیجیتال</p></div>
+            <div class="principle"><strong>تایپوگرافی و صفحه‌آرایی</strong><p>ترکیب فونت‌های فارسی و لاتین و گریدبندی حرفه‌ای نشریات</p></div>
+            <div class="principle"><strong>ترکیب‌بندی و تعادل بصری</strong><p>اصول گشتالت، ریتم و کنتراست در پوستر و شبکه‌های اجتماعی</p></div>
+            <div class="principle"><strong>استانداردهای چاپ</strong><p>تسلط بر CMYK، تفکیک رنگ، اورپرینت، برش و فایل‌های لارج‌فرمت</p></div>
+          </div>
+
+          <div class="r-card">
+            <h2 class="r-title">مهارت‌های نرم</h2>
+            <div class="pill-list">
+              <span class="pill-item">مدیریت زمان و تعهد به ددلاین</span>
+              <span class="pill-item">تفکر خلاق و ایده‌پردازی</span>
+              <span class="pill-item">ارتباط مؤثر و روحیه تیمی</span>
+              <span class="pill-item">دقت بالا در جزئیات بصری</span>
+              <span class="pill-item">انعطاف‌پذیری و بازخوردپذیری</span>
+            </div>
+          </div>
+
+          <div class="r-card">
+            <h2 class="r-title">زبان‌ها</h2>
+            <div class="edu-item"><h3>فارسی</h3><span class="job-date">زبان مادری</span></div>
+            <div class="edu-item"><h3>انگلیسی</h3><span class="job-date">متوسط</span></div>
+            <div class="edu-item"><h3>فرانسوی</h3><span class="job-date">مقدماتی</span></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="image-modal" class="modal" onclick="if(event.target===this)closeModal()">
+  <button type="button" class="modal-close" onclick="closeModal()" aria-label="بستن">✕</button>
+  <img id="modal-img" src="" alt="نمای بزرگ تصویر">
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<footer class="site-footer">
+  <div class="wrap footer-in">
+    <p>© ۱۴۰۵ تمامی حقوق محفوظ است. پرتفولیو و رزومه فاطمه احمدنژاد.</p>
+    <div class="socials">
+      <a href="https://github.com/fatemeh-ahmadnezhad" target="_blank" aria-label="GitHub">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+      </a>
+      <a href="https://www.linkedin.com/in/fatemeh-ahmadnezhad" target="_blank" aria-label="LinkedIn">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+      </a>
+      <a href="https://t.me/fash_81" target="_blank" aria-label="Telegram">
+        <svg class="icon" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<script src="projects/manifest.js"></script>
+<script>
+const projectsData = [];
+let currentProjectIndex = 0;
+let currentMainGroup = 'all';
+let currentCategory = 'all';
+let currentSort = 'featured';
+let currentViewMode = 'projects';
+let galleryImgs = [];
+let galleryIndex = 0;
+
+function registerProject(p) {
+  const file = document.currentScript && document.currentScript.dataset.file;
+  if (!p.id) p.id = file || ('p' + (projectsData.length + 1));
+  p.id = String(p.id);
+  if (projectsData.some(x => x.id === p.id)) return;
+  p.date = p.date || '';
+  p.colorPalette = p.colorPalette || [];
+  p.galleryRow1 = p.galleryRow1 || [];
+  p.galleryRow2 = p.galleryRow2 || [];
+  projectsData.push(p);
+}
+
+function loadProjects() {
+  const files = window.PROJECT_FILES || [];
+  return Promise.all(files.map(name => new Promise(resolve => {
+    const s = document.createElement('script');
+    s.src = 'projects/' + name + '.js';
+    s.dataset.file = name;
+    s.async = false;
+    s.onload = s.onerror = resolve;
+    document.head.appendChild(s);
+  })));
+}
+
+const FA = n => Number(n).toLocaleString('fa-IR');
+
+function parseDateWeight(str) {
+  if (!str) return 0;
+  const normalized = str.replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
+  const yearMatch = normalized.match(/\d{4}/);
+  const year = yearMatch ? parseInt(yearMatch[0], 10) : 0;
+  let sub = 0;
+  if (str.includes('بهار') || str.includes('فروردین') || str.includes('اردیبهشت') || str.includes('خرداد')) sub = 1;
+  else if (str.includes('تابستان') || str.includes('تیر') || str.includes('مرداد') || str.includes('شهریور')) sub = 2;
+  else if (str.includes('پاییز') || str.includes('مهر') || str.includes('آبان') || str.includes('آذر')) sub = 3;
+  else if (str.includes('زمستان') || str.includes('دی') || str.includes('بهمن') || str.includes('اسفند')) sub = 4;
+  return year * 10 + sub;
+}
+
+function getFiltered() {
+  let list = [...projectsData];
+  if (currentMainGroup !== 'all') list = list.filter(p => p.mainGroup === currentMainGroup);
+  if (currentCategory !== 'all') list = list.filter(p => p.category === currentCategory);
+  list.sort((a, b) => {
+    if (currentSort === 'featured') return (b.score || 0) - (a.score || 0);
+    const wa = parseDateWeight(a.date), wb = parseDateWeight(b.date);
+    if (wa !== wb) return currentSort === 'newest' ? wb - wa : wa - wb;
+    return currentSort === 'newest' ? b.date.localeCompare(a.date) : a.date.localeCompare(b.date);
+  });
+  return list;
+}
+
+function renderProjects() {
+  const list = getFiltered();
+  const grid = document.getElementById('projects-grid');
+  grid.className = 'projects-grid' + (currentViewMode === 'gallery' ? ' is-gallery' : '');
+
+  if (!list.length) {
+    grid.className = '';
+    grid.innerHTML = '<div class="empty-box">پروژه‌ای در این دسته‌بندی یافت نشد.</div>';
+  } else {
+    grid.innerHTML = list.map(p => `
+      <article class="card" tabindex="0" role="link" onclick="openProjectDetail('${p.id}')" onkeydown="if(event.key==='Enter')openProjectDetail('${p.id}')">
+        <div class="card-media">
+          <img src="${p.coverImage}" alt="${p.title}" loading="lazy" decoding="async">
+        </div>
+        <div class="card-body">
+          <div class="card-meta">
+            <span class="tag">${p.category}</span>
+            <span>${p.date}</span>
+          </div>
+          <h3 class="card-title">${p.title}</h3>
+          <p class="card-desc">${p.description || ''}</p>
+        </div>
+      </article>
+    `).join('');
+  }
+  renderReel(list);
+}
+
+function renderReel(list) {
+  const reel = document.getElementById('home-reel');
+  const seen = new Set();
+  const items = [];
+  for (const p of list) {
+    const imgs = [p.coverImage, ...(p.galleryRow1 || [])];
+    for (const src of imgs) {
+      if (src && !seen.has(src)) {
+        seen.add(src);
+        items.push({ src, id: p.id, title: p.title });
+      }
+      if (items.length >= 18) break;
+    }
+    if (items.length >= 18) break;
+  }
+  reel.innerHTML = items.map(it => `
+    <div class="reel-item" onclick="openProjectDetail('${it.id}')">
+      <img src="${it.src}" alt="${it.title}" loading="lazy" decoding="async">
+      <div class="reel-cap">${it.title}</div>
+    </div>
+  `).join('');
+}
+
+function syncChips() {
+  document.querySelectorAll('.group-btn').forEach(b => b.classList.toggle('is-on', b.dataset.group === currentMainGroup));
+}
+function filterMainGroup(g) {
+  currentMainGroup = g;
+  currentCategory = 'all';
+  document.getElementById('category-select').value = 'all';
+  syncChips();
+  renderProjects();
+}
+function changeSpecificCategory(c) {
+  currentCategory = c;
+  if (c !== 'all') currentMainGroup = 'all';
+  syncChips();
+  renderProjects();
+}
+function changeSortOrder(o) { currentSort = o; renderProjects(); }
+function setViewMode(m) {
+  currentViewMode = m;
+  document.getElementById('view-mode-projects').classList.toggle('is-on', m === 'projects');
+  document.getElementById('view-mode-gallery').classList.toggle('is-on', m === 'gallery');
+  renderProjects();
+}
+
+/* Detail View */
+function openProjectDetail(id, pushHash = true) {
+  const idx = projectsData.findIndex(p => p.id === String(id));
+  if (idx === -1) return;
+  currentProjectIndex = idx;
+  const p = projectsData[idx];
+
+  document.getElementById('detail-title').textContent = p.title;
+  document.getElementById('detail-category').textContent = p.category;
+  document.getElementById('detail-date').textContent = p.date;
+  document.getElementById('detail-client').textContent = p.client || '---';
+  document.getElementById('detail-role').textContent = p.role || '---';
+  document.getElementById('detail-tools').textContent = p.tools || '---';
+  document.getElementById('detail-style').textContent = p.style || '---';
+  document.getElementById('detail-description').textContent = p.description || '';
+
+  const pal = document.getElementById('detail-palette');
+  pal.innerHTML = p.colorPalette.length
+    ? p.colorPalette.map(c => `<button type="button" class="swatch" style="background:${c}" title="${c}" onclick="copyHex('${c}')"></button>`).join('')
+    : '<span class="meta-v">---</span>';
+
+  document.getElementById('detail-design-approach').innerHTML = p.designApproach || '<p>---</p>';
+  setOptImg('detail-approach-image-container', 'detail-approach-image', p.approachImage);
+
+  document.getElementById('detail-typo-font').textContent = p.typoFont || '---';
+  document.getElementById('detail-typo-weight').textContent = p.typoWeight || '---';
+  document.getElementById('detail-typo-size').textContent = p.typoSize || '---';
+  document.getElementById('detail-typography').textContent = p.typography || '---';
+  setOptImg('detail-typo-sample-container', 'detail-typo-sample-image', p.typoSampleImage);
+  setOptImg('detail-typo-desc-img-container', 'detail-typo-desc-image', p.typoDescImage);
+
+  const seen = new Set();
+  galleryImgs = [p.coverImage, ...(p.galleryRow1 || []), ...(p.galleryRow2 || [])].filter(s => s && !seen.has(s) && seen.add(s));
+  renderGalleryViewer(p.title);
+
+  const prev = document.getElementById('prev-project-btn');
+  const next = document.getElementById('next-project-btn');
+  if (idx > 0) {
+    prev.style.visibility = 'visible';
+    document.getElementById('prev-project-title').textContent = projectsData[idx - 1].title;
+  } else prev.style.visibility = 'hidden';
+
+  if (idx < projectsData.length - 1) {
+    next.style.visibility = 'visible';
+    document.getElementById('next-project-title').textContent = projectsData[idx + 1].title;
+  } else next.style.visibility = 'hidden';
+
+  switchPage('project-detail-page');
+  if (pushHash) history.replaceState(null, '', '#project=' + encodeURIComponent(p.id));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function setOptImg(cid, iid, src) {
+  const c = document.getElementById(cid);
+  if (src) {
+    document.getElementById(iid).src = src;
+    c.hidden = false;
+  } else c.hidden = true;
+}
+
+function renderGalleryViewer(title) {
+  galleryIndex = 0;
+  const host = document.getElementById('detail-stage');
+  if (!galleryImgs.length) { host.innerHTML = ''; return; }
+  const multi = galleryImgs.length > 1;
+  host.innerHTML = `
+    <div class="viewer-stage" onclick="openModal(galleryImgs[galleryIndex])">
+      <img id="viewer-main-img" src="${galleryImgs[0]}" alt="${title}">
+      ${multi ? `
+        <button type="button" class="viewer-nav prev" onclick="event.stopPropagation();stepGallery(-1)" aria-label="قبلی">→</button>
+        <button type="button" class="viewer-nav next" onclick="event.stopPropagation();stepGallery(1)" aria-label="بعدی">←</button>
+      ` : ''}
+      <span class="viewer-count" id="viewer-count">${FA(1)} / ${FA(galleryImgs.length)}</span>
+    </div>
+    ${multi ? `<div class="thumbs">${galleryImgs.map((src, i) => `
+      <button type="button" class="thumb ${i === 0 ? 'on' : ''}" onclick="setGalleryIndex(${i})">
+        <img src="${src}" alt="" loading="lazy">
+      </button>
+    `).join('')}</div>` : ''}
+  `;
+}
+
+function setGalleryIndex(i) {
+  if (!galleryImgs.length) return;
+  galleryIndex = (i + galleryImgs.length) % galleryImgs.length;
+  document.getElementById('viewer-main-img').src = galleryImgs[galleryIndex];
+  document.getElementById('viewer-count').textContent = `${FA(galleryIndex + 1)} / ${FA(galleryImgs.length)}`;
+  document.querySelectorAll('#detail-stage .thumb').forEach((t, k) => t.classList.toggle('on', k === galleryIndex));
+}
+function stepGallery(d) { setGalleryIndex(galleryIndex + d); }
+function navigateProject(d) {
+  const i = currentProjectIndex + d;
+  if (i >= 0 && i < projectsData.length) openProjectDetail(projectsData[i].id);
+}
+
+/* Pages & Navigation */
+function switchPage(id) {
+  document.querySelectorAll('.page-view').forEach(p => p.classList.toggle('is-active', p.id === id));
+  document.querySelectorAll('.nav-link[data-nav]').forEach(a => {
+    a.classList.toggle('is-active', (id === 'home-page' && a.dataset.nav === 'home') || (id === 'resume-page' && a.dataset.nav === 'resume'));
+  });
+}
+function showHomePage(e) {
+  if (e) e.preventDefault();
+  switchPage('home-page');
+  history.replaceState(null, '', '#home');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function showResumePage(e) {
+  if (e) e.preventDefault();
+  switchPage('resume-page');
+  history.replaceState(null, '', '#resume');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function goSection(e, id) {
+  if (e) e.preventDefault();
+  switchPage('home-page');
+  history.replaceState(null, '', '#' + id);
+  setTimeout(() => {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  }, 50);
+}
+function toggleMobileMenu(force) {
+  const d = document.getElementById('mobile-drawer');
+  d.classList.toggle('open', typeof force === 'boolean' ? force : !d.classList.contains('open'));
+}
+function toggleJob(btn) {
+  const box = btn.previousElementSibling;
+  const open = box.hasAttribute('hidden');
+  box.toggleAttribute('hidden', !open);
+  btn.textContent = open ? 'کمتر' : 'بیشتر';
+}
+
+/* Modal, Theme, Toast */
+function openModal(src) {
+  if (!src) return;
+  document.getElementById('modal-img').src = src;
+  document.getElementById('image-modal').classList.add('open');
+}
+function closeModal() { document.getElementById('image-modal').classList.remove('open'); }
+function toggleTheme() {
+  const isDark = document.documentElement.dataset.theme === 'dark';
+  if (isDark) delete document.documentElement.dataset.theme;
+  else document.documentElement.dataset.theme = 'dark';
+  try { localStorage.setItem('theme', isDark ? 'light' : 'dark'); } catch (e) {}
+}
+function copyHex(hex) {
+  if (navigator.clipboard) navigator.clipboard.writeText(hex);
+  const t = document.getElementById('toast');
+  t.textContent = 'کد رنگ ' + hex + ' کپی شد';
+  t.classList.add('show');
+  clearTimeout(copyHex._t);
+  copyHex._t = setTimeout(() => t.classList.remove('show'), 1800);
+}
+
+addEventListener('keydown', e => {
+  if (e.key === 'Escape') { closeModal(); toggleMobileMenu(false); }
+  if (document.getElementById('project-detail-page').classList.contains('is-active') && !document.getElementById('image-modal').classList.contains('open')) {
+    if (e.key === 'ArrowLeft') stepGallery(1);
+    if (e.key === 'ArrowRight') stepGallery(-1);
+  }
+});
+
+function handleHash() {
+  const h = location.hash;
+  if (h === '#resume') switchPage('resume-page');
+  else if (h.startsWith('#project=')) openProjectDetail(decodeURIComponent(h.slice(9)), false);
+  else if (h === '#about' || h === '#contact') goSection(null, h.slice(1));
+  else switchPage('home-page');
+}
+addEventListener('hashchange', handleHash);
+
+/* شروع فوری لود پروژه‌ها بدون انتظار برای window.onload */
+loadProjects().then(() => {
+  renderProjects();
+  handleHash();
+});
+</script>
 </body>
 </html>
